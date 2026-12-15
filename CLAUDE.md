@@ -10,6 +10,7 @@
 ### Twarde zasady kursowe
 - **Zero danych firmy:** żadnej nazwy firmy, logo, nazw systemów wewnętrznych, danych osobowych zespołu czy klientów. Marka neutralna: „Design Library”. Wyjątek świadomie zaakceptowany przez użytkownika: kolor primary `#F47521` (sam kolor bez nazwy firmy).
 - Zero sekretów w repo (klucze, hasła, `.env`).
+- **Prompty i notatki piszemy jak publiczne:** `docs/prompts/` jest w repo. Nazwy firmy, systemów, klientów i inne wrażliwe treści tylko w `docs/private/`.
 - Prowadzący musi móc wejść w repo i aplikację bez logowania i bez czekania na zgodę.
 
 ## Stack
@@ -28,7 +29,9 @@ src/
   patterns/<Name>/     # wzorce ERP złożone z komponentów
   i18n/          # teksty PL/EN, formaty dat/liczb
 .storybook/      # konfiguracja, motyw UI Storybooka, dekoratory, toolbary
-docs/            # notatki projektowe (prywatne → .gitignore)
+docs/
+  prompts/       # prompty etapów (PUBLICZNE: trafiają do repo)
+  private/       # notatki prywatne (→ .gitignore, nie trafiają do repo)
 CHANGELOG.md
 DESIGN.md        # zasady design systemu: czytaj przed pracą nad UI
 ```
