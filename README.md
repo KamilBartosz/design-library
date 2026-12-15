@@ -3,7 +3,7 @@
 Biblioteka komponentów React (MUI v9 ostylowane własnymi tokenami) z dokumentacją w Storybooku.
 Dla projektantów UX/UI i programistów budujących systemy wewnętrzne (ERP, TMS, B2B e-commerce).
 
-**Storybook:** _link po pierwszym deployu na Vercelu_
+**Storybook:** https://design-library-kappa.vercel.app
 
 ## Uruchomienie lokalne
 
