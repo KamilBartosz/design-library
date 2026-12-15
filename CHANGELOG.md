@@ -10,4 +10,4 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie:
 - Tymczasowy motyw startowy (light/dark): primary `#1D1D1F`, akcent `#F47521` jako `secondary`.
 - Storybook 11 (`@storybook/react-vite`): addony docs, a11y, themes; viewport; przełącznik motywu w toolbarze.
 - Strona **Introduction** i przykładowy komponent **Button** (warianty, rozmiary, disabled, loading).
-- Konfiguracja deployu na Vercel (`vercel.json`).
+- Konfiguracja deployu na Vercel (`vercel.json`): produkcja z `main`, podgląd dla każdego PR. Storybook: https://design-library-kappa.vercel.app
