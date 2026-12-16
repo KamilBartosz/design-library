@@ -1,0 +1,99 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { PropsTable } from '../../docs/PropsTable';
+import * as Stories from './Select.stories';
+
+<Meta of={Stories} />
+
+# Select
+
+Wybór jednej wartości z zamkniętej listy.
+
+<Canvas of={Stories.Default} />
+
+## Kiedy używać
+
+- **Używaj** przy ok. 4–15 znanych opcjach: magazyn, status, forma płatności.
+- **Nie używaj** przy dwóch opcjach tak/nie (**Checkbox** lub **Switch**) ani przy długich listach, na przykład kontrahentów. Te wymagają wyszukiwania (Autocomplete, jeszcze poza biblioteką).
+
+## Anatomia
+
+Etykieta, pole z wybraną wartością, strzałka, lista opcji, tekst pomocniczy.
+
+## Warianty
+
+Wysokość pola i opcji wynika z gęstości, tak jak w **TextField**.
+
+### Pozycja „brak wyboru”
+
+`emptyLabel` dodaje pierwszą opcję z pustą wartością. Przydaje się w filtrach. Nie łącz jej z polem wymaganym.
+
+<Canvas of={Stories.WithEmptyOption} />
+
+### Pusta lista
+
+<Canvas of={Stories.NoOptions} />
+
+## Stany
+
+### Tekst pomocniczy
+
+<Canvas of={Stories.HelperText} />
+
+### Wymagane
+
+<Canvas of={Stories.Required} />
+
+### Błąd
+
+<Canvas of={Stories.ErrorState} />
+
+### Disabled
+
+<Canvas of={Stories.Disabled} />
+
+### Read-only
+
+Wartość jest czytelna, strzałka znika, lista się nie otwiera.
+
+<Canvas of={Stories.ReadOnly} />
+
+## Zasady treści
+
+- Opcje zaczynaj od słowa, które je odróżnia, i układaj według częstości użycia albo alfabetycznie.
+- „Brak wyboru” nazwij konkretnie: „Wszystkie magazyny”, nie „—”.
+- Pusta lista mówi, dlaczego jest pusta i co zrobić.
+
+## Dostępność
+
+- **Enter**, **Spacja** lub strzałki otwierają listę. Strzałki zmieniają opcję, **Enter** wybiera, **Esc** zamyka.
+- Wpisanie pierwszych liter przenosi do pasującej opcji.
+- Po zamknięciu focus wraca na pole.
+
+## Propsy
+
+<PropsTable of={Stories} />
+
+Pozostałe propsy: [MUI TextField](https://mui.com/material-ui/api/text-field/).
+
+## Kod
+
+```tsx
+import { Select } from '@/components/Select';
+
+const warehouses = [
+  { value: 'north', label: 'Magazyn Północ' },
+  { value: 'south', label: 'Magazyn Południe' },
+];
+
+<Select
+  label="Magazyn"
+  options={warehouses}
+  emptyLabel="Wszystkie magazyny"
+  value={warehouse}
+  onChange={(event) => setWarehouse(event.target.value)}
+/>
+```
+
+## Changelog
+
+**0.3.0:** nowy komponent.

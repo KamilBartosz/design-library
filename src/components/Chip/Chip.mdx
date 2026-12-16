@@ -1,0 +1,77 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { PropsTable } from '../../docs/PropsTable';
+import * as Stories from './Chip.stories';
+
+<Meta of={Stories} />
+
+# Chip
+
+Krótka etykieta: status dokumentu, aktywny filtr albo wybrana wartość.
+
+<Canvas of={Stories.Default} />
+
+## Kiedy używać
+
+- **Używaj** do statusów w tabelach i nagłówkach oraz do filtrów, które można usunąć.
+- **Nie używaj** zamiast przycisku z ważną akcją (**Button**) ani do dłuższych komunikatów (**Alert**).
+
+## Anatomia
+
+Tekst, opcjonalna ikona, opcjonalny przycisk usuwania.
+
+## Warianty
+
+Wysokość wynika z gęstości: 24 px compact, 28 px comfortable.
+
+### Status dokumentu
+
+Kolor zawsze występuje z tekstem. Domyślna nazwa pochodzi ze słownika w języku motywu.
+
+<Canvas of={Stories.Status} />
+
+Własny tekst, gdy proces nazywa status inaczej:
+
+<Canvas of={Stories.StatusWithOwnText} />
+
+### Usuwalny
+
+<Canvas of={Stories.Deletable} />
+
+### Klikalny
+
+<Canvas of={Stories.Clickable} />
+
+## Stany
+
+### Disabled
+
+<Canvas of={Stories.Disabled} />
+
+## Zasady treści
+
+- Jedno do trzech słów. Status to stan, nie polecenie: „Zatwierdzone”, nie „Zatwierdź”.
+
+## Dostępność
+
+- Klikalny i usuwalny chip dostaje focus. **Enter** klika, **Delete** lub **Backspace** usuwa.
+- Po usunięciu chipa przenieś focus na następny element, bo inaczej użytkownik klawiatury wraca na początek strony.
+- Chip ze statusem nie jest interaktywny, więc nie dostaje focusu.
+
+## Propsy
+
+<PropsTable of={Stories} />
+
+Pozostałe propsy: [MUI Chip](https://mui.com/material-ui/api/chip/).
+
+## Kod
+
+```tsx
+import { Chip } from '@/components/Chip';
+
+<Chip status="approved" />
+<Chip label="Magazyn Północ" onDelete={() => removeFilter('warehouse')} />
+```
+
+## Changelog
+
+**0.3.0:** nowy komponent.

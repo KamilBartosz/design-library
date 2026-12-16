@@ -1,0 +1,110 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { PropsTable } from '../../docs/PropsTable';
+import * as Stories from './Button.stories';
+
+<Meta of={Stories} />
+
+# Button
+
+Przycisk uruchamiający akcję.
+
+<Canvas of={Stories.Default} />
+
+## Kiedy używać
+
+- **Używaj** do akcji: zapisz, wyślij, dodaj, usuń.
+- **Nie używaj** do zwykłego przejścia na inną stronę w tekście: wybierz link. Do ustawienia włącz/wyłącz wybierz **Switch**.
+
+## Anatomia
+
+Tekst, opcjonalna ikona przed lub po nim, tło albo obramowanie.
+
+## Warianty i rozmiary
+
+`contained` to akcja główna: jedna na widok lub okno. `outlined` to akcja drugorzędna, a `text` najmniej ważna, na przykład „Anuluj”.
+
+<Canvas of={Stories.Variants} />
+
+### Kolor secondary
+
+Neutralny szary dla akcji mniej ważnej niż główna, gdy `outlined` jest zbyt lekki.
+
+<Canvas of={Stories.Secondary} />
+
+### Kolor accent
+
+Kolor marki dla wyjątkowo wyróżnionej akcji. Przyciąga wzrok mocniej niż czarny `primary`, więc nie stawiaj ich obok siebie.
+
+<Canvas of={Stories.Accent} />
+
+### Akcja niszcząca
+
+Kolor `error` tylko dla usuwania i innych nieodwracalnych zmian. Poprzedź je potwierdzeniem w **Dialog**.
+
+<Canvas of={Stories.Destructive} />
+
+### Rozmiary
+
+Wysokość zależy od gęstości (compact / comfortable): `small` 28 / 32 px, `medium` 32 / 40 px, `large` 40 / 48 px. `medium` ma wysokość pól formularza.
+
+<Canvas of={Stories.Sizes} />
+
+### Z ikoną
+
+<Canvas of={Stories.WithIcon} />
+
+### Jako link
+
+<Canvas of={Stories.AsLink} />
+
+## Stany
+
+### Ładowanie
+
+Blokuje kolejne kliknięcie. Tekst mówi, co się dzieje.
+
+<Canvas of={Stories.Loading} />
+
+### Disabled
+
+Użytkownik nie wie, dlaczego przycisk nie działa. Jeśli możesz, zostaw go aktywnym i pokaż błędy po kliknięciu.
+
+<Canvas of={Stories.Disabled} />
+
+### Focus
+
+Obrys pojawia się przy obsłudze klawiaturą (**Tab**), a po kliknięciu myszą nie. To standard przeglądarek.
+
+<Canvas of={Stories.Focus} />
+
+## Zasady treści
+
+- Czasownik + obiekt: „Zapisz zamówienie”, nie „OK”.
+- Bez wersalików i kropki na końcu.
+
+## Dostępność
+
+- **Enter** i **Spacja** uruchamiają przycisk. Focus to obrys 2 px.
+- Przycisk z samą ikoną wymaga nazwy w `aria-label`.
+
+## Propsy
+
+<PropsTable of={Stories} />
+
+Pozostałe propsy: [MUI Button](https://mui.com/material-ui/api/button/).
+
+## Kod
+
+```tsx
+import { Button } from '@/components/Button';
+
+<Button onClick={save} loading={saving}>Zapisz zamówienie</Button>
+<Button variant="outlined" color="error">Usuń zamówienie</Button>
+
+// link z routera przekazanego z aplikacji
+<Button component={RouterLink} to="/zamowienia" variant="text">Zamówienia</Button>
+```
+
+## Changelog
+
+**0.3.0:** wysokość zależna od gęstości, `secondary` jest neutralny, a kolor marki to `accent`, kolor `error`, `ref`, pełna dokumentacja. **0.1.0:** pierwsza wersja.

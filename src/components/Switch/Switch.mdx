@@ -1,0 +1,70 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { PropsTable } from '../../docs/PropsTable';
+import * as Stories from './Switch.stories';
+
+<Meta of={Stories} />
+
+# Switch
+
+Włącznik ustawienia, które działa od razu, bez zapisywania.
+
+<Canvas of={Stories.Default} />
+
+## Kiedy używać
+
+- **Używaj** do ustawień z natychmiastowym skutkiem: powiadomienia, automatyczne odświeżanie, widoczność kolumny.
+- **Nie używaj** w formularzu z przyciskiem „Zapisz” ani do zgód: wybierz **Checkbox**.
+
+Jeśli zapis się nie uda, cofnij przełącznik i pokaż **Alert** z powodem.
+
+## Anatomia
+
+Tor, uchwyt, etykieta, opcjonalny tekst pomocniczy.
+
+## Stany
+
+### Włączony
+
+Kolor toru to `accent.strong`. Jaśniejszy `accent.default` nie ma 3:1 na białym tle.
+
+<Canvas of={Stories.On} />
+
+### Tekst pomocniczy
+
+<Canvas of={Stories.HelperText} />
+
+### Disabled
+
+<Canvas of={Stories.Disabled} />
+
+## Zasady treści
+
+- Etykieta nazywa ustawienie, nie czynność: „Powiadomienia o zamówieniach”, nie „Włącz powiadomienia”.
+- Etykieta nie zmienia się po przełączeniu.
+
+## Dostępność
+
+- **Tab** przenosi focus, **Spacja** przełącza. Czytnik ekranu podaje rolę „przełącznik” i stan.
+- Stan widać po położeniu uchwytu, nie tylko po kolorze.
+
+## Propsy
+
+<PropsTable of={Stories} />
+
+Pozostałe propsy: [MUI Switch](https://mui.com/material-ui/api/switch/).
+
+## Kod
+
+```tsx
+import { Switch } from '@/components/Switch';
+
+<Switch
+  label="Powiadomienia o nowych zamówieniach"
+  checked={enabled}
+  onChange={(event) => saveSetting(event.target.checked)}
+/>
+```
+
+## Changelog
+
+**0.3.0:** nowy komponent.

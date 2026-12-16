@@ -1,0 +1,34 @@
+import { Meta, Story } from '@storybook/addon-docs/blocks';
+import * as LanguageStories from './Language.stories';
+
+<Meta of={LanguageStories} />
+
+# Language
+
+Biblioteka obsługuje **pl-PL** (domyślny) i **en-US**. Przełącznik **Język** w toolbarze zmienia teksty wbudowane w komponenty, a nie treść przykładów ani dokumentację.
+
+## Teksty wbudowane
+
+Nazwy statusów, „Zamknij”, „Brak opcji” i teksty MUI. Wszystkie inne teksty podaje aplikacja przez propsy.
+
+<Story of={LanguageStories.BuiltInTexts} />
+
+## Formaty
+
+<Story of={LanguageStories.Formats} />
+
+`formatCurrency` nie przelicza kwoty. Podaj walutę dokumentu: `formatCurrency(1234.56, 'en-US', 'PLN')`.
+
+## Kod
+
+```tsx
+import { createAppTheme } from '@/theme';
+import { semantic } from '@/tokens';
+import { formatDate, useLocale } from '@/i18n';
+
+const theme = createAppTheme(semantic.light, { locale: 'en-US' });
+
+function OrderDate({ date }: { date: Date }) {
+  return <>{formatDate(date, useLocale())}</>;
+}
+```

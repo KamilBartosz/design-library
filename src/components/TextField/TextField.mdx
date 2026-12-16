@@ -1,0 +1,106 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { PropsTable } from '../../docs/PropsTable';
+import * as Stories from './TextField.stories';
+
+<Meta of={Stories} />
+
+# TextField
+
+Pole do wpisania krótkiego lub wieloliniowego tekstu albo liczby.
+
+<Canvas of={Stories.Default} />
+
+## Kiedy używać
+
+- **Używaj**, gdy użytkownik wpisuje własną wartość: numer, nazwę, ilość, uwagi.
+- **Nie używaj**, gdy wartości są z góry znane: wybierz **Select**. Dla tak/nie wybierz **Checkbox**.
+
+## Anatomia
+
+Etykieta, pole, opcjonalna ikona lub jednostka na początku albo końcu, tekst pomocniczy.
+
+## Warianty
+
+Wysokość pola wynika z gęstości (32 px compact, 40 px comfortable), więc komponent nie ma propsa `size`.
+
+### Ikona
+
+<Canvas of={Stories.WithIcon} />
+
+### Liczba z jednostką
+
+`numeric` wyrównuje wartość do prawej i włącza cyfry równej szerokości.
+
+<Canvas of={Stories.Numeric} />
+
+### Wiele linii
+
+<Canvas of={Stories.Multiline} />
+
+### W wierszu z przyciskiem
+
+<Canvas of={Stories.FormRow} />
+
+## Stany
+
+### Tekst pomocniczy
+
+<Canvas of={Stories.HelperText} />
+
+### Wymagane
+
+<Canvas of={Stories.Required} />
+
+### Błąd
+
+<Canvas of={Stories.ErrorState} />
+
+### Disabled a read-only
+
+**Disabled:** pole jest teraz niedostępne, na przykład zależy od innego wyboru.
+
+<Canvas of={Stories.Disabled} />
+
+**Read-only:** użytkownik ma przeczytać lub skopiować wartość, ale nie może jej zmienić, na przykład w zatwierdzonym dokumencie.
+
+<Canvas of={Stories.ReadOnly} />
+
+## Zasady treści
+
+- Etykieta to rzeczownik bez dwukropka: „Numer zamówienia”.
+- Błąd mówi, co zrobić: „Podaj NIP w formacie 10 cyfr”, nie „Błędna wartość”.
+- Placeholder nie zastępuje etykiety, bo znika po wpisaniu pierwszego znaku.
+
+## Dostępność
+
+- Etykieta i tekst pomocniczy są powiązane z polem automatycznie.
+- Błąd to kolor **i** tekst: zawsze podaj `helperText`.
+- Pole read-only dostaje focus, żeby dało się skopiować wartość. Zamiast pomarańczowej ramki ciemnieje dolna linia. Pole disabled nie dostaje focusu.
+- Bez widocznej etykiety podaj nazwę: `slotProps={{ htmlInput: { 'aria-label': 'Szukaj' } }}`.
+
+## Propsy
+
+<PropsTable of={Stories} />
+
+Pozostałe propsy: [MUI TextField](https://mui.com/material-ui/api/text-field/).
+
+## Kod
+
+```tsx
+import { TextField } from '@/components/TextField';
+
+<TextField
+  label="NIP"
+  value={nip}
+  onChange={(event) => setNip(event.target.value)}
+  error={Boolean(error)}
+  helperText={error}
+  required
+/>
+
+<TextField label="Waga" numeric endAdornment="kg" />
+```
+
+## Changelog
+
+**0.3.0:** nowy komponent.

@@ -1,0 +1,79 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { PropsTable } from '../../docs/PropsTable';
+import * as Stories from './Alert.stories';
+
+<Meta of={Stories} />
+
+# Alert
+
+Komunikat o stanie strony albo wyniku akcji, wyświetlany w treści.
+
+<Canvas of={Stories.Default} />
+
+## Kiedy używać
+
+- **Używaj**, gdy komunikat dotyczy całego formularza, sekcji lub strony.
+- **Nie używaj** do błędu jednego pola (`helperText` w **TextField**) ani gdy potrzebna jest decyzja (**Dialog**).
+
+## Anatomia
+
+Ikona, tytuł, treść, opcjonalna akcja, opcjonalny przycisk zamykania.
+
+## Warianty
+
+- `success`: akcja się udała.
+- `info`: neutralna informacja.
+- `warning`: coś wymaga uwagi, ale nie blokuje pracy.
+- `error`: coś się nie udało albo blokuje pracę.
+
+<Canvas of={Stories.Severities} />
+
+### Bez tytułu
+
+<Canvas of={Stories.WithoutTitle} />
+
+### Z akcją
+
+<Canvas of={Stories.WithAction} />
+
+### Zamykany
+
+Zamykanie dodawaj tylko do komunikatów, które można zignorować.
+
+<Canvas of={Stories.Closable} />
+
+## Zasady treści
+
+- Tytuł: co się stało. Treść: co zrobić dalej.
+- Błąd bez obwiniania: „Nie udało się zapisać faktury. Brakuje numeru NIP.”
+
+## Dostępność
+
+- `error` i `warning` mają rolę `alert`: czytnik ekranu odczyta je od razu. `success` i `info` mają rolę `status` i czekają na przerwę.
+- Typ komunikatu wynika też z treści, nie tylko z koloru i ikony.
+
+## Propsy
+
+<PropsTable of={Stories} />
+
+Pozostałe propsy: [MUI Alert](https://mui.com/material-ui/api/alert/).
+
+## Kod
+
+```tsx
+import { Alert } from '@/components/Alert';
+import { Button } from '@/components/Button';
+
+<Alert
+  severity="error"
+  title="Brak połączenia z magazynem"
+  action={<Button size="small" variant="text" color="inherit" onClick={retry}>Ponów</Button>}
+  onClose={hide}
+>
+  Zmiany nie zostały zapisane.
+</Alert>
+```
+
+## Changelog
+
+**0.3.0:** nowy komponent.

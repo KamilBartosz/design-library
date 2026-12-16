@@ -1,11 +1,22 @@
-import { createTheme, type Theme } from '@mui/material/styles';
-import { componentTokens, density, global, semantic, type SemanticTokens } from '../tokens';
+import { enUS, plPL } from '@mui/material/locale';
+import { createTheme, type Theme, type ThemeOptions } from '@mui/material/styles';
+import { DEFAULT_LOCALE, type Locale } from '../i18n/messages';
+import {
+  density as densityTokens,
+  global,
+  semantic,
+  type Density,
+  type SemanticTokens,
+} from '../tokens';
 import './augmentation';
+import { createComponents } from './components';
 
 type TypographyName = keyof typeof global.typography;
 type FeedbackColor = SemanticTokens['color']['feedback']['error'];
 
 const HTML_FONT_SIZE = 16;
+
+const muiLocales = { 'pl-PL': plPL, 'en-US': enUS } satisfies Record<Locale, object>;
 
 const textStyle = (name: TypographyName) => {
   const { family, size, lineHeight, weight } = global.typography[name];
@@ -28,13 +39,22 @@ const toMuiShadows = (elevation: SemanticTokens['elevation']) =>
     return elevation[4];
   }) as Theme['shadows'];
 
+export interface AppThemeOptions {
+  /** Height of fields, buttons and table rows. Default: `comfortable`. */
+  density?: Density;
+  /** Language of the texts built into MUI and the library. Default: `pl-PL`. */
+  locale?: Locale;
+}
+
 /**
  * Builds the MUI theme from semantic tokens. No raw values here:
  * to change a color or a size, edit `src/tokens/`.
  */
-export function createAppTheme({ mode, color, elevation }: SemanticTokens): Theme {
+export function createAppTheme(
+  { mode, color, elevation }: SemanticTokens,
+  { density = 'comfortable', locale = DEFAULT_LOCALE }: AppThemeOptions = {},
+): Theme {
   const { action, accent, feedback } = color;
-  const component = componentTokens(color);
   const { duration, easing } = global.motion;
 
   const feedbackPalette = (token: FeedbackColor) => ({
@@ -44,7 +64,7 @@ export function createAppTheme({ mode, color, elevation }: SemanticTokens): Them
     contrastText: color.text.inverse,
   });
 
-  return createTheme({
+  const options: ThemeOptions = {
     palette: {
       mode,
       primary: {
@@ -54,7 +74,14 @@ export function createAppTheme({ mode, color, elevation }: SemanticTokens): Them
         light: action.primary.pressed,
         contrastText: action.primary.on,
       },
+      // Neutral: the brand color must not compete with the main action.
       secondary: {
+        main: color.text.secondary,
+        dark: color.text.primary,
+        light: color.border.strong,
+        contrastText: color.text.inverse,
+      },
+      accent: {
         main: accent.default,
         dark: accent.hover,
         light: accent.pressed,
@@ -123,55 +150,17 @@ export function createAppTheme({ mode, color, elevation }: SemanticTokens): Them
       outlineWidth: global.borderWidth.focus,
       outlineOffset: global.borderWidth.focus,
     },
-    components: {
-      MuiCssBaseline: {
-        styleOverrides: {
-          // Native elements outside MUI. Zero specificity: MUI components keep their own ring.
-          ':where(:focus-visible)': {
-            outline: `${global.borderWidth.focus}px solid ${color.border.focus}`,
-            outlineOffset: global.borderWidth.focus,
-          },
-        },
-      },
-      MuiTypography: {
-        defaultProps: {
-          variantMapping: { display: 'h1', bodySm: 'p', label: 'span', code: 'code' },
-        },
-      },
-      MuiPaper: {
-        styleOverrides: {
-          root: {
-            // MUI tints dark surfaces by elevation; here it is the `surface-raised` token.
-            backgroundImage: 'none',
-            variants: [
-              {
-                props: ({ ownerState }) =>
-                  ownerState.variant !== 'outlined' && ownerState.elevation !== 0,
-                style: { backgroundColor: color.bg['surface-raised'] },
-              },
-            ],
-          },
-        },
-      },
-      MuiLink: {
-        styleOverrides: { root: { color: color.text.link } },
-      },
-      MuiButton: {
-        styleOverrides: {
-          root: {
-            variants: [
-              {
-                props: ({ ownerState }) =>
-                  ownerState.color === 'secondary' && ownerState.variant !== 'contained',
-                style: { color: component.button.accent.text },
-              },
-            ],
-          },
-        },
-      },
+    components: createComponents(color, densityTokens[density]),
+    tokens: {
+      color,
+      density: densityTokens,
+      activeDensity: density,
+      radius: global.radius,
     },
-    tokens: { color, density, radius: global.radius },
-  });
+    locale,
+  };
+
+  return createTheme(options, muiLocales[locale]);
 }
 
 export const lightTheme = createAppTheme(semantic.light);

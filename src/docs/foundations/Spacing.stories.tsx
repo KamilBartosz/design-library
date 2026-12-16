@@ -20,7 +20,7 @@ export const Scale = meta.story({
           <TokenName>space.{name}</TokenName>,
           `${value} px`,
           <TokenName>theme.spacing({name})</TokenName>,
-          <Box aria-hidden sx={{ width: `${value}px`, py: 2, bgcolor: 'secondary.main' }} />,
+          <Box aria-hidden sx={{ width: `${value}px`, py: 2, bgcolor: 'accent.main' }} />,
         ],
       }))}
     />
@@ -33,7 +33,7 @@ export const Density = meta.story({
     <DocsTable
       label="Tokeny gęstości"
       columns={['Token', 'Compact', 'Comfortable']}
-      rows={(['field-height', 'table-row-height'] as const).map((name) => ({
+      rows={(Object.keys(density.compact) as (keyof typeof density.compact)[]).map((name) => ({
         key: name,
         cells: [
           <TokenName>density.{name}</TokenName>,
