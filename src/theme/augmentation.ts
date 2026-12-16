@@ -1,10 +1,12 @@
 import type { CSSProperties } from 'react';
-import type { Density, SemanticTokens } from '../tokens';
+import type { Density, DensityTokens, SemanticTokens } from '../tokens';
 
 /** Tokens without a matching MUI theme key (e.g. `theme.tokens.color.status.draft.bg`). */
 export interface ThemeTokens {
   color: SemanticTokens['color'];
-  density: Record<Density, { 'field-height': number; 'table-row-height': number }>;
+  density: Record<Density, DensityTokens>;
+  /** Density this theme was built with: `theme.tokens.density[theme.tokens.activeDensity]`. */
+  activeDensity: Density;
   radius: { none: number; sm: number; md: number; lg: number; full: number };
 }
 

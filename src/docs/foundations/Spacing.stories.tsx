@@ -33,7 +33,7 @@ export const Density = meta.story({
     <DocsTable
       label="Tokeny gęstości"
       columns={['Token', 'Compact', 'Comfortable']}
-      rows={(['field-height', 'table-row-height'] as const).map((name) => ({
+      rows={(Object.keys(density.compact) as (keyof typeof density.compact)[]).map((name) => ({
         key: name,
         cells: [
           <TokenName>density.{name}</TokenName>,

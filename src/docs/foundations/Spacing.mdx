@@ -18,6 +18,15 @@ Baza to 4 px. Numer tokenu to mnożnik bazy: `space.4` = 4 × 4 = 16 px. W kodzi
 
 ## Gęstość
 
-**Compact** dla danych i tabel, **comfortable** dla formularzy i rzadkich zadań. Przełącznik w toolbarze pojawi się w kolejnej wersji.
+**Compact** dla danych i tabel, **comfortable** dla formularzy i rzadkich zadań. Przełącznik **Gęstość** jest w toolbarze.
 
 <Story of={SpacingStories.Density} />
+
+Gęstość ustawia motyw, więc komponenty nie mają na nią propsa:
+
+```tsx
+import { createAppTheme } from '@/theme';
+import { semantic } from '@/tokens';
+
+const theme = createAppTheme(semantic.light, { density: 'compact' });
+```
