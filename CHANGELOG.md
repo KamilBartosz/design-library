@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: [SemVer](https://semver.org/lang/pl/).
 
+## [Unreleased]
+
+### Zmienione
+- **Storybook:** logo Design Library w panelu bocznym (wersja jasna lub ciemna zależnie od motywu systemu) i własny favicon.
+
 ## [0.4.0] - 2026-12-16
 
 ### Dodane

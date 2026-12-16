@@ -1,7 +1,9 @@
 import { addons } from 'storybook/manager-api';
 import { defaultConfig, type TagBadgeParameters } from 'storybook-addon-tag-badges/manager-helpers';
+import { panelTheme } from './theme';
 
 addons.setConfig({
+  theme: panelTheme,
   tagBadges: [
     {
       tags: 'updated',
