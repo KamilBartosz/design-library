@@ -4,6 +4,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie:
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-16
+
+### Naprawione
+- **Chip:** ikona ma kolor z tokenu `text.secondary` zamiast domyślnej szarości MUI.
+- **TextField, Select:** przerwa w ramce ma równy odstęp 4 px po obu stronach etykiety.
+
 ## [0.5.0] - 2026-12-16
 
 ### Dodane
