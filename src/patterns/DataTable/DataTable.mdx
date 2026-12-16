@@ -1,0 +1,131 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { PropsTable } from '../../docs/PropsTable';
+import * as Stories from './DataTable.stories';
+
+<Meta of={Stories} />
+
+# DataTable
+
+Tabela dokumentów lub pozycji z sortowaniem, stronami, zaznaczaniem i wszystkimi stanami danych.
+
+<Canvas of={Stories.Default} />
+
+## Kiedy używać
+
+- **Używaj** do list, które użytkownik przegląda, porównuje i sortuje: zamówienia, kontrahenci, stany magazynowe.
+- **Nie używaj** do kilku par nazwa i wartość (zwykła lista) ani do edycji wielu komórek naraz (poza zakresem wzorca).
+- Filtry nad tabelą to osobny wzorzec: **FilterBar**.
+
+## Anatomia
+
+Pasek zaznaczenia (opcjonalny), nagłówki kolumn, wiersze, stopka ze stronami. W miejscu wierszy: ładowanie, brak danych albo brak wyników.
+
+## Warianty
+
+Wysokość wiersza wynika z gęstości: 36 px compact, 52 px comfortable.
+
+### Zaznaczanie i akcje zbiorcze
+
+Włącza je `onSelectionChange`. Pasek ma stałe miejsce, więc tabela nie skacze po zaznaczeniu pierwszego wiersza.
+
+„Zaznacz wszystkie wiersze” obejmuje **wszystkie strony**, nie tylko widoczną. Przed akcją, której nie da się cofnąć, pokaż liczbę wierszy w oknie **Dialog**.
+
+<Canvas of={Stories.Selection} />
+
+### Wąski ekran
+
+Przewija się sama tabela, nie strona. Mniej ważne kolumny wskaż w `mobileHiddenFields`: znikają poniżej 600 px. Najważniejsze kolumny ustaw jako pierwsze.
+
+## Stany
+
+### Ładowanie
+
+<Canvas of={Stories.Loading} />
+
+### Odświeżanie
+
+Wiersze zostają na miejscu, postęp pokazuje pasek.
+
+<Canvas of={Stories.Refreshing} />
+
+### Brak danych
+
+<Canvas of={Stories.Empty} />
+
+### Brak wyników
+
+Ustaw `filtered`, gdy działa jakiś filtr. Użytkownik wie wtedy, że dane istnieją, ale są ukryte.
+
+<Canvas of={Stories.NoResults} />
+
+### Błąd
+
+<Canvas of={Stories.ErrorState} />
+
+Gdy wcześniejsze dane są na ekranie, zostają pod komunikatem:
+
+<Canvas of={Stories.ErrorWithRows} />
+
+## Zasady treści
+
+- Nagłówek kolumny to jedno lub dwa słowa, bez skrótów znanych tylko jednemu działowi.
+- Kwoty i liczby do prawej (`type: 'number'`), tekst i daty do lewej.
+- Numer dokumentu jest linkiem do szczegółów. Cały wiersz nie jest klikalny.
+- Pusty stan mówi, dlaczego jest pusto, i daje akcję.
+
+## Dostępność
+
+- **Tab** wchodzi do tabeli, strzałki przechodzą między komórkami. **Enter** na nagłówku sortuje, **Enter** na numerze otwiera link.
+- **Spacja** na polu wyboru zaznacza wiersz.
+- Link w komórce dostaje `tabIndex` z parametrów `renderCell`. Bez tego każdy wiersz byłby osobnym przystankiem klawisza **Tab**.
+- Kolumna, która nazywa wiersz, ma `rowHeader: true`.
+- Gdy przycisk znika po kliknięciu („Ponów”, „Wyczyść filtry”), focus przechodzi na tabelę.
+
+## Propsy
+
+<PropsTable of={Stories} />
+
+Sortowanie i strony po stronie serwera: `sortModel`, `paginationModel`, `sortingMode`, `paginationMode`, `rowCount`, opisane w [MUI Data Grid](https://mui.com/x/api/data-grid/data-grid/).
+
+Wersja Community (MIT) ma ograniczenia: maks. 100 wierszy na stronie, bez przypinania kolumn i bez wyłączania stron.
+
+## Kod
+
+```tsx
+import { DataTable } from '@/patterns/DataTable';
+
+const columns: GridColDef<Order>[] = [
+  {
+    field: 'id',
+    headerName: 'Numer',
+    rowHeader: true,
+    renderCell: ({ value, tabIndex }) => (
+      <Link component={RouterLink} to={`/orders/${value}`} tabIndex={tabIndex}>
+        {value}
+      </Link>
+    ),
+  },
+  { field: 'status', headerName: 'Status', renderCell: ({ row }) => <Chip status={row.status} /> },
+  {
+    field: 'value',
+    headerName: 'Wartość',
+    type: 'number',
+    valueFormatter: (value: number) => formatCurrency(value, locale, 'PLN'),
+  },
+];
+
+<DataTable
+  label="Zamówienia"
+  rows={rows}
+  columns={columns}
+  loading={isLoading}
+  error={isError}
+  onRetry={refetch}
+  filtered={hasFilters}
+  onClearFilters={clearFilters}
+/>
+```
+
+## Changelog
+
+**0.4.0:** nowy wzorzec.

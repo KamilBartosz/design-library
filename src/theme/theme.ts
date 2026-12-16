@@ -1,5 +1,7 @@
 import { enUS, plPL } from '@mui/material/locale';
 import { createTheme, type Theme, type ThemeOptions } from '@mui/material/styles';
+import { enUS as gridEnUS, plPL as gridPlPL } from '@mui/x-data-grid/locales';
+import { dataGridTexts } from '../i18n/dataGrid';
 import { DEFAULT_LOCALE, type Locale } from '../i18n/messages';
 import {
   density as densityTokens,
@@ -17,6 +19,7 @@ type FeedbackColor = SemanticTokens['color']['feedback']['error'];
 const HTML_FONT_SIZE = 16;
 
 const muiLocales = { 'pl-PL': plPL, 'en-US': enUS } satisfies Record<Locale, object>;
+const gridLocales = { 'pl-PL': gridPlPL, 'en-US': gridEnUS } satisfies Record<Locale, object>;
 
 const textStyle = (name: TypographyName) => {
   const { family, size, lineHeight, weight } = global.typography[name];
@@ -97,6 +100,7 @@ export function createAppTheme(
         disabled: color.text.disabled,
       },
       background: { default: color.bg.canvas, paper: color.bg.surface },
+      DataGrid: { bg: color.bg.surface, headerBg: color.bg.subtle, pinnedBg: color.bg.surface },
       divider: color.border.default,
       action: {
         active: color.text.secondary,
@@ -160,7 +164,9 @@ export function createAppTheme(
     locale,
   };
 
-  return createTheme(options, muiLocales[locale]);
+  return createTheme(options, muiLocales[locale], gridLocales[locale], {
+    components: { MuiDataGrid: { defaultProps: { localeText: dataGridTexts[locale] } } },
+  });
 }
 
 export const lightTheme = createAppTheme(semantic.light);

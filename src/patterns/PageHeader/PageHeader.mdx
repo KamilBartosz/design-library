@@ -1,0 +1,75 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { PropsTable } from '../../docs/PropsTable';
+import * as Stories from './PageHeader.stories';
+
+<Meta of={Stories} />
+
+# PageHeader
+
+Nagłówek widoku: gdzie jestem, na co patrzę i co mogę tu zrobić.
+
+<Canvas of={Stories.List} />
+
+## Kiedy używać
+
+- **Używaj** raz na górze każdego widoku: listy, szczegółów dokumentu, formularza.
+- **Nie używaj** jako nagłówka sekcji ani w oknie **Dialog**.
+
+## Anatomia
+
+Okruszki, tytuł (`h1`), status, opis, akcje.
+
+## Warianty
+
+### Szczegóły dokumentu
+
+<Canvas of={Stories.DocumentWithStatus} />
+
+### Długi tytuł
+
+Tytuł się zawija i nigdy nie jest ucinany.
+
+<Canvas of={Stories.LongTitle} />
+
+### Bez akcji
+
+<Canvas of={Stories.WithoutActions} />
+
+## Akcje
+
+- Jedna główna (`contained`), zawsze ostatnia. Najwyżej dwie drugorzędne (`outlined`). Pozostałe przenieś do menu.
+- Na wąskim ekranie akcje przechodzą pod tytuł i dzielą całą szerokość.
+
+## Zasady treści
+
+- Tytuł listy to rzeczownik w liczbie mnogiej („Zamówienia”), tytuł dokumentu to jego numer.
+- Ostatni okruszek to bieżąca strona i nie jest linkiem.
+
+## Dostępność
+
+- Tytuł to jedyny `h1` na stronie.
+- Okruszki są nawigacją z nazwą, a bieżąca strona ma `aria-current="page"`.
+
+## Propsy
+
+<PropsTable of={Stories} />
+
+## Kod
+
+```tsx
+import { Link as RouterLink } from 'react-router';
+import { PageHeader } from '@/patterns/PageHeader';
+
+<PageHeader
+  title="ZAM/2026/1040"
+  component={RouterLink}
+  breadcrumbs={[{ label: 'Zamówienia', to: '/orders' }, { label: 'ZAM/2026/1040' }]}
+  status={<Chip status="pending" />}
+  primaryAction={<Button>Zatwierdź zamówienie</Button>}
+  secondaryActions={<Button variant="outlined">Edytuj</Button>}
+/>
+```
+
+## Changelog
+
+**0.4.0:** nowy wzorzec.

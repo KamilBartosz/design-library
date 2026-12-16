@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import type {} from '@mui/x-data-grid/themeAugmentation';
 import type { Locale } from '../i18n/messages';
 import type { Density, DensityTokens, SemanticTokens } from '../tokens';
 
