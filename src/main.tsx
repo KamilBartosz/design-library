@@ -14,7 +14,7 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider theme={lightTheme}>
       <CssBaseline />
-      <Stack spacing={2} sx={{ p: 4, alignItems: 'flex-start' }}>
+      <Stack spacing={4} sx={{ p: 8, alignItems: 'flex-start' }}>
         <Typography variant="h4" component="h1">
           Design Library
         </Typography>

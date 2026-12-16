@@ -1,0 +1,32 @@
+import { Meta, Story } from '@storybook/addon-docs/blocks';
+import * as TokensStories from './Tokens.stories';
+
+<Meta of={TokensStories} />
+
+# Tokens
+
+Token to nazwana decyzja projektowa, np. „kolor tekstu drugorzędnego”. Źródłem prawdy jest kod w `src/tokens/`. Zmienne w Figmie mają mieć te same nazwy.
+
+## Trzy warstwy
+
+<Story of={TokensStories.Layers} />
+
+- **Global:** surowe wartości bez znaczenia. Nie używaj ich w komponentach.
+- **Semantic:** rola koloru. Tu działa light/dark, więc komponent nie musi wiedzieć, jaki jest motyw.
+- **Component:** tylko gdy komponent potrzebuje wyjątku.
+
+## Nazwy
+
+W kodzie kropki, w Figmie ukośniki. Reszta nazwy jest identyczna.
+
+<Story of={TokensStories.Naming} />
+
+## Jak dodać token
+
+1. Sprawdź na stronie **Colors**, czy pasująca rola już nie istnieje.
+2. Jeśli brakuje surowej wartości, dodaj ją w `global.ts`.
+3. Dodaj rolę w `semantic.ts` dla **light i dark**. Literówka lub brak trybu dark to błąd kompilacji.
+4. Dla pary tekst/tło dopisz sprawdzenie w `contrast.ts` i uruchom `npm run check-contrast`.
+5. Dodaj zmienną o tej samej nazwie w Figmie i wpis w `CHANGELOG.md`.
+
+Próbki na stronach Foundations czytają wartości z tokenów, więc zaktualizują się same.

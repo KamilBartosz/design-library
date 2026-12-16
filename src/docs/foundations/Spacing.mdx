@@ -1,0 +1,23 @@
+import { Meta, Story } from '@storybook/addon-docs/blocks';
+import * as SpacingStories from './Spacing.stories';
+
+<Meta of={SpacingStories} />
+
+# Spacing
+
+Baza to 4 px. Numer tokenu to mnożnik bazy: `space.4` = 4 × 4 = 16 px. W kodzie to ta sama liczba: `theme.spacing(4)` lub `sx={{ p: 4 }}`.
+
+<Story of={SpacingStories.Scale} />
+
+## Kod
+
+```tsx
+<Stack spacing={4}>…</Stack>
+<Box sx={{ px: 6, py: 4 }}>…</Box>
+```
+
+## Gęstość
+
+**Compact** dla danych i tabel, **comfortable** dla formularzy i rzadkich zadań. Przełącznik w toolbarze pojawi się w kolejnej wersji.
+
+<Story of={SpacingStories.Density} />
