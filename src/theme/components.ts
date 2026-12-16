@@ -6,6 +6,9 @@ const { borderWidth, radius, space, typography } = global;
 /** Line height of text inside MUI inputs, in em. Fixed by MUI `InputBase`. */
 const INPUT_LINE = 1.4375;
 const INPUT_PADDING_X = space[3];
+/** Equal space on both sides of the label in the gap of the field outline. */
+const NOTCH_PADDING = space[1];
+const notchOffset = (outlineWidth: number) => INPUT_PADDING_X - NOTCH_PADDING - outlineWidth;
 const ICON_SIZE = space[6];
 const CHECKBOX_SIZE = space[5];
 /** Switch: the thumb moves inside the track with an equal gap on each side. */
@@ -117,6 +120,10 @@ export function createComponents(
       styleOverrides: {
         root: {
           '& .MuiOutlinedInput-notchedOutline': { borderColor: color.border.strong },
+          // The thicker outline must not move the gap.
+          '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+            paddingInline: notchOffset(borderWidth.focus),
+          },
           '&.Mui-focused:not(.Mui-error) .MuiOutlinedInput-notchedOutline': {
             borderColor: color.border.focus,
           },
@@ -170,7 +177,11 @@ export function createComponents(
           ],
         },
         // The legend cuts the gap for the label, so it needs the same text size.
-        notchedOutline: { '& legend': { fontSize: `${labelScale}em` } },
+        notchedOutline: {
+          paddingInline: notchOffset(borderWidth.default),
+          '& legend': { fontSize: `${labelScale}em` },
+          '& legend > span': { paddingInline: NOTCH_PADDING },
+        },
       },
     },
     MuiInputLabel: {
@@ -303,6 +314,7 @@ export function createComponents(
                 color: color.action.neutral.on,
                 backgroundColor: color.action.neutral.default,
                 borderColor: color.border.default,
+                '& .MuiChip-icon': { color: color.text.secondary },
                 '&.MuiChip-clickable:hover': { backgroundColor: color.action.neutral.hover },
                 '&.MuiChip-clickable:active': {
                   backgroundColor: color.action.neutral.pressed,
