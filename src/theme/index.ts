@@ -1,1 +1,2 @@
-export { createAppTheme, darkTheme, lightTheme } from './theme';
+export { createAppTheme, darkTheme, lightTheme, lightVariantATheme } from './theme';
+export type { ThemeTokens } from './augmentation';
