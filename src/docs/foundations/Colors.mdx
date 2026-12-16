@@ -1,0 +1,38 @@
+import { Meta, Story } from '@storybook/addon-docs/blocks';
+import * as ColorsStories from './Colors.stories';
+
+<Meta of={ColorsStories} />
+
+# Colors
+
+W komponentach używaj tylko tokenów **semantic**. Palety **global** to surowiec, z którego powstają.
+
+- **Akcje główne są prawie czarne** (wariant B), a pomarańcz to akcent marki.
+- Na tle `accent.default` zawsze używaj ciemnego tekstu. Biały na `#F47521` ma tylko ok. 2.8:1.
+- Cienkie wskaźniki (podkreślenie zakładki, focus) używają ciemniejszego `accent.strong` lub `border.focus`.
+- Kolor nigdy nie jest jedynym nośnikiem informacji: status ma zawsze etykietę.
+
+## Motyw z toolbara
+
+Przełącz motyw na górze (`light`, `dark`, `light - wariant A`), a próbki się zmienią.
+Wariant A zmienia tylko `action.primary`.
+
+<Story of={ColorsStories.ActiveTheme} />
+
+## Semantic: light i dark
+
+Obok próbki: nazwa tokenu global i wartość hex.
+
+<Story of={ColorsStories.SemanticLightDark} />
+
+## Kontrast
+
+Minimum: 4.5:1 dla tekstu, 3:1 dla elementów UI i focusu. Te same pary sprawdza `npm run check-contrast`.
+
+<Story of={ColorsStories.Contrast} />
+
+## Global
+
+Nie używaj ich bezpośrednio w komponentach.
+
+<Story of={ColorsStories.GlobalPalettes} />

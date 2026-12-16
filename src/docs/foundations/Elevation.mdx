@@ -1,0 +1,16 @@
+import { Meta, Story } from '@storybook/addon-docs/blocks';
+import * as ElevationStories from './Elevation.stories';
+
+<Meta of={ElevationStories} />
+
+# Elevation
+
+Pięć poziomów wysokości. W trybie **light** pokazuje je cień, w trybie **dark** jaśniejsze tło (`color.bg.surface-raised`).
+
+<Story of={ElevationStories.Levels} />
+
+## Kod
+
+```tsx
+<Paper elevation={1}>Karta</Paper>
+```

@@ -1,0 +1,51 @@
+import { Meta, Story } from '@storybook/addon-docs/blocks';
+import * as MuiStories from './Mui.stories';
+
+<Meta of={MuiStories} />
+
+# MUI
+
+Motyw MUI (`src/theme/`) powstaje z tokenów. Komponenty MUI dostają więc nasze kolory, odstępy i typografię bez dodatkowego kodu.
+
+## Mapowanie kolorów
+
+Wartości pochodzą z aktywnego motywu, więc zmieniają się z toolbarem.
+
+<Story of={MuiStories.ColorMapping} />
+
+## Pozostałe tokeny
+
+<Story of={MuiStories.OtherMapping} />
+
+## Użycie w kodzie
+
+<Story of={MuiStories.Usage} />
+
+```tsx
+// sx: skróty do motywu
+<Box sx={{ p: 4, borderRadius: 2, border: 1, borderColor: 'divider', bgcolor: 'background.default' }}>
+  <Typography color="textSecondary">Czeka na zatwierdzenie</Typography>
+</Box>
+
+// styled: pełny dostęp do motywu
+const Panel = styled('section')(({ theme }) => ({
+  padding: theme.spacing(4),
+  color: theme.palette.text.primary,
+}));
+
+// tokeny bez odpowiednika w MUI
+<Box sx={{ bgcolor: (theme) => theme.tokens.color.status.pending.bg }} />
+```
+
+Podłączenie w aplikacji:
+
+```tsx
+import { ThemeProvider } from '@mui/material/styles';
+import CssBaseline from '@mui/material/CssBaseline';
+import { lightTheme } from '@/theme';
+
+<ThemeProvider theme={lightTheme}>
+  <CssBaseline />
+  <App />
+</ThemeProvider>
+```

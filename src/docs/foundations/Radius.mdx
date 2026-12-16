@@ -1,0 +1,22 @@
+import { Meta, Story } from '@storybook/addon-docs/blocks';
+import * as RadiusStories from './Radius.stories';
+
+<Meta of={RadiusStories} />
+
+# Radius
+
+<Story of={RadiusStories.Scale} />
+
+- `sm`: pola, przyciski, kontrolki (domyślny w motywie).
+- `md`: karty, panele, menu.
+- `lg`: okna dialogowe.
+- `full`: awatary, znaczniki w kształcie pigułki.
+
+## Kod
+
+W `sx` liczba jest mnożnikiem `radius.sm` (4 px): `1` = `sm`, `2` = `md`, `3` = `lg`.
+
+```tsx
+<Box sx={{ borderRadius: 2 }}>…</Box>
+<Box sx={{ borderRadius: (theme) => `${theme.tokens.radius.full}px` }}>…</Box>
+```

@@ -9,7 +9,7 @@
   "overrides": [
     {
       "files": [".storybook/**", "**/*.stories.tsx"],
-      "rules": { "react/only-export-components": "off" }
+      "rules": { "react/only-export-components": "off", "react/jsx-key": "off" }
     }
   ]
 }

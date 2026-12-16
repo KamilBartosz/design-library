@@ -1,0 +1,25 @@
+import { Meta, Story } from '@storybook/addon-docs/blocks';
+import * as TypographyStories from './Typography.stories';
+
+<Meta of={TypographyStories} />
+
+# Typography
+
+Font: **Roboto**, kod i numery dokumentów: **Roboto Mono**. Domyślny tekst w ERP to `body-md` (14 px).
+Rozmiary trafiają do kodu w `rem`, więc skalują się z ustawieniami przeglądarki.
+
+<Story of={TypographyStories.Scale} />
+
+## Liczby w tabelach
+
+Wyrównuj liczby do prawej i włącz `tabular-nums`, żeby cyfry stały równo w kolumnie.
+
+<Story of={TypographyStories.TabularNumbers} />
+
+## Kod
+
+```tsx
+<Typography variant="h1">Zamówienie ZK/2026/1204</Typography>
+<Typography variant="bodySm" color="textSecondary">Ostatnia zmiana: 16.12.2026</Typography>
+<Typography sx={{ fontVariantNumeric: 'tabular-nums', textAlign: 'right' }}>1 234,56 zł</Typography>
+```
