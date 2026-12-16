@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { expect, fn, waitFor } from 'storybook/test';
 import { ownProps } from '../../../.storybook/ownProps';
 import preview from '../../../.storybook/preview';
+import { figmaDesign } from '../../docs/figma';
 import { warehouses } from '../OrderList/orders';
 import { FilterBar, type FilterBarProps } from './FilterBar';
 
@@ -69,15 +70,18 @@ const meta = preview.meta({
   title: 'ERP Patterns/FilterBar',
   component: FilterBar,
   tags: ['new'],
-  parameters: ownProps(FilterBar, [
-    'searchLabel',
-    'search',
-    'onSearchChange',
-    'filters',
-    'onFilterChange',
-    'onClear',
-    'resultCount',
-  ]),
+  parameters: {
+    ...ownProps(FilterBar, [
+      'searchLabel',
+      'search',
+      'onSearchChange',
+      'filters',
+      'onFilterChange',
+      'onClear',
+      'resultCount',
+    ]),
+    ...figmaDesign('FilterBar'),
+  },
   args: {
     searchLabel: 'Numer lub kontrahent',
     search: '',

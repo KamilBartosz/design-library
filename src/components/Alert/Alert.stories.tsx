@@ -2,6 +2,7 @@ import Stack from '@mui/material/Stack';
 import { expect, fn } from 'storybook/test';
 import { ownProps } from '../../../.storybook/ownProps';
 import preview from '../../../.storybook/preview';
+import { figmaDesign } from '../../docs/figma';
 import { Button } from '../Button';
 import { Alert } from './Alert';
 
@@ -9,16 +10,19 @@ const meta = preview.meta({
   title: 'Components/Alert',
   component: Alert,
   tags: ['new'],
-  parameters: ownProps(Alert, [
-    'severity',
-    'title',
-    'children',
-    'action',
-    'onClose',
-    'closeText',
-    'role',
-    'icon',
-  ]),
+  parameters: {
+    ...ownProps(Alert, [
+      'severity',
+      'title',
+      'children',
+      'action',
+      'onClose',
+      'closeText',
+      'role',
+      'icon',
+    ]),
+    ...figmaDesign('Alert'),
+  },
   args: {
     severity: 'info',
     title: 'Trwa inwentaryzacja',

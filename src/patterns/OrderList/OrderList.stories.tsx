@@ -1,5 +1,6 @@
 import { expect, fn, screen, waitFor } from 'storybook/test';
 import preview from '../../../.storybook/preview';
+import { figmaDesign } from '../../docs/figma';
 import { OrderList } from './OrderList';
 import { filterOrders, noFilters, orders } from './orders';
 
@@ -7,7 +8,11 @@ const meta = preview.meta({
   title: 'ERP Patterns/Order list',
   component: OrderList,
   tags: ['new'],
-  parameters: { layout: 'fullscreen', controls: { disable: true } },
+  parameters: {
+    layout: 'fullscreen',
+    controls: { disable: true },
+    ...figmaDesign('Lista zamówień'),
+  },
   args: { initialOrders: orders },
 });
 

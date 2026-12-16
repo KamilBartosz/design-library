@@ -3,6 +3,7 @@ import Stack from '@mui/material/Stack';
 import { expect, fn, screen, waitFor } from 'storybook/test';
 import { ownProps } from '../../../.storybook/ownProps';
 import preview from '../../../.storybook/preview';
+import { figmaDesign } from '../../docs/figma';
 import { Button } from '../Button';
 import { Select } from '../Select';
 import { TextField } from '../TextField';
@@ -12,15 +13,18 @@ const meta = preview.meta({
   title: 'Components/Dialog',
   component: Dialog,
   tags: ['new'],
-  parameters: ownProps(Dialog, [
-    'open',
-    'onClose',
-    'title',
-    'children',
-    'actions',
-    'maxWidth',
-    'role',
-  ]),
+  parameters: {
+    ...ownProps(Dialog, [
+      'open',
+      'onClose',
+      'title',
+      'children',
+      'actions',
+      'maxWidth',
+      'role',
+    ]),
+    ...figmaDesign('Dialog'),
+  },
   args: { open: false, title: 'Zatwierdzić zamówienie?', onClose: fn() },
 });
 

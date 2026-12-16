@@ -5,6 +5,8 @@ Dla projektantów UX/UI i programistów budujących systemy wewnętrzne (ERP, TM
 
 **Storybook:** https://design-library-kappa.vercel.app
 
+**Figma:** https://www.figma.com/design/re4crpJNAbCEwv04iKNXsM/Design-Library
+
 Najszybszy podgląd całości: [widok „Lista zamówień”](https://design-library-kappa.vercel.app/?path=/story/erp-patterns-order-list--default).
 
 ## Co jest w środku
@@ -12,9 +14,10 @@ Najszybszy podgląd całości: [widok „Lista zamówień”](https://design-lib
 - **Foundations:** kolory, typografia, odstępy, zaokrąglenia, cienie, język i formaty, tokeny, mapowanie na motyw MUI.
 - **Components:** Alert, Button, Checkbox, Chip, Dialog, Select, Switch, TextField.
 - **ERP Patterns:** DataTable, FilterBar, PageHeader i widok „Lista zamówień”.
+- **Figma:** zmienne, 8 komponentów, wzorce i makieta „Lista zamówień”, z linkami ze stron Docs.
 - **Toolbar Storybooka:** motyw light/dark, gęstość compact/comfortable, język pl-PL/en-US.
 
-Poza obecnym zakresem: strona z ikonami, biblioteka w Figmie i linki do niej, komponenty mobilne (React Native), paczka npm.
+Poza obecnym zakresem: strona z ikonami, komponenty mobilne (React Native), paczka npm.
 
 ## Uruchomienie lokalne
 

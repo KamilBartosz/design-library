@@ -5,25 +5,29 @@ import Stack from '@mui/material/Stack';
 import { expect, fn } from 'storybook/test';
 import { ownProps } from '../../../.storybook/ownProps';
 import preview from '../../../.storybook/preview';
+import { figmaDesign } from '../../docs/figma';
 import { Button } from './Button';
 
 const meta = preview.meta({
   title: 'Components/Button',
   component: Button,
   tags: ['updated'],
-  parameters: ownProps(Button, [
-    'children',
-    'variant',
-    'color',
-    'size',
-    'startIcon',
-    'endIcon',
-    'loading',
-    'disabled',
-    'fullWidth',
-    'href',
-    'onClick',
-  ]),
+  parameters: {
+    ...ownProps(Button, [
+      'children',
+      'variant',
+      'color',
+      'size',
+      'startIcon',
+      'endIcon',
+      'loading',
+      'disabled',
+      'fullWidth',
+      'href',
+      'onClick',
+    ]),
+    ...figmaDesign('Button'),
+  },
   args: {
     children: 'Zapisz zamówienie',
     color: 'primary',

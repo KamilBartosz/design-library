@@ -4,6 +4,7 @@ import Stack from '@mui/material/Stack';
 import { expect, fn } from 'storybook/test';
 import { ownProps } from '../../../.storybook/ownProps';
 import preview from '../../../.storybook/preview';
+import { figmaDesign } from '../../docs/figma';
 import { Button } from '../Button';
 import { TextField } from './TextField';
 
@@ -11,28 +12,31 @@ const meta = preview.meta({
   title: 'Components/TextField',
   component: TextField,
   tags: ['new'],
-  parameters: ownProps(TextField, [
-    'label',
-    'value',
-    'defaultValue',
-    'onChange',
-    'helperText',
-    'error',
-    'required',
-    'disabled',
-    'readOnly',
-    'startAdornment',
-    'endAdornment',
-    'numeric',
-    'multiline',
-    'minRows',
-    'maxRows',
-    'rows',
-    'placeholder',
-    'type',
-    'fullWidth',
-    'slotProps',
-  ]),
+  parameters: {
+    ...ownProps(TextField, [
+      'label',
+      'value',
+      'defaultValue',
+      'onChange',
+      'helperText',
+      'error',
+      'required',
+      'disabled',
+      'readOnly',
+      'startAdornment',
+      'endAdornment',
+      'numeric',
+      'multiline',
+      'minRows',
+      'maxRows',
+      'rows',
+      'placeholder',
+      'type',
+      'fullWidth',
+      'slotProps',
+    ]),
+    ...figmaDesign('TextField'),
+  },
   args: {
     label: 'Numer zamówienia',
     fullWidth: true,

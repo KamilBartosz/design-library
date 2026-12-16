@@ -3,6 +3,7 @@ import type { GridRowId } from '@mui/x-data-grid';
 import { expect, fn, waitFor } from 'storybook/test';
 import { ownProps } from '../../../.storybook/ownProps';
 import preview from '../../../.storybook/preview';
+import { figmaDesign } from '../../docs/figma';
 import { Button } from '../../components/Button';
 import { orders, type Order } from '../OrderList/orders';
 import { useOrderColumns } from '../OrderList/useOrderColumns';
@@ -37,23 +38,26 @@ const meta = preview.meta({
   title: 'ERP Patterns/DataTable',
   component: DataTable<Order>,
   tags: ['new'],
-  parameters: ownProps(DataTable, [
-    'label',
-    'rows',
-    'columns',
-    'loading',
-    'error',
-    'onRetry',
-    'filtered',
-    'onClearFilters',
-    'emptyTitle',
-    'emptyDescription',
-    'emptyAction',
-    'mobileHiddenFields',
-    'selectedIds',
-    'onSelectionChange',
-    'bulkActions',
-  ]),
+  parameters: {
+    ...ownProps(DataTable, [
+      'label',
+      'rows',
+      'columns',
+      'loading',
+      'error',
+      'onRetry',
+      'filtered',
+      'onClearFilters',
+      'emptyTitle',
+      'emptyDescription',
+      'emptyAction',
+      'mobileHiddenFields',
+      'selectedIds',
+      'onSelectionChange',
+      'bulkActions',
+    ]),
+    ...figmaDesign('DataTable'),
+  },
   args: {
     label: 'Zamówienia',
     rows: orders,

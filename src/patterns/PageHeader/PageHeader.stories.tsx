@@ -2,6 +2,7 @@ import { forwardRef, type AnchorHTMLAttributes } from 'react';
 import { expect } from 'storybook/test';
 import { ownProps } from '../../../.storybook/ownProps';
 import preview from '../../../.storybook/preview';
+import { figmaDesign } from '../../docs/figma';
 import { Button } from '../../components/Button';
 import { Chip } from '../../components/Chip';
 import { PageHeader } from './PageHeader';
@@ -22,15 +23,18 @@ const meta = preview.meta({
   title: 'ERP Patterns/PageHeader',
   component: PageHeader,
   tags: ['new'],
-  parameters: ownProps(PageHeader, [
-    'title',
-    'breadcrumbs',
-    'component',
-    'status',
-    'description',
-    'primaryAction',
-    'secondaryActions',
-  ]),
+  parameters: {
+    ...ownProps(PageHeader, [
+      'title',
+      'breadcrumbs',
+      'component',
+      'status',
+      'description',
+      'primaryAction',
+      'secondaryActions',
+    ]),
+    ...figmaDesign('PageHeader'),
+  },
   args: {
     title: 'Zamówienia',
     breadcrumbs: [

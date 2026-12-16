@@ -7,6 +7,7 @@ export default defineMain({
     '@storybook/addon-docs',
     '@storybook/addon-a11y',
     '@storybook/addon-themes',
+    '@storybook/addon-designs',
     'storybook-addon-pseudo-states',
     'storybook-addon-tag-badges',
   ],
