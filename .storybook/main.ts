@@ -18,6 +18,7 @@ export default defineMain({
         ['Colors', 'Typography', 'Spacing', 'Radius', 'Elevation', 'Language', 'Tokens', 'MUI'],
         'Components',
         'ERP Patterns',
+        ['Order list', 'PageHeader', 'FilterBar', 'DataTable'],
         'Mobile',
         'Changelog',
       ],

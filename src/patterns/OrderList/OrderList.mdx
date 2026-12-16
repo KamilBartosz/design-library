@@ -1,0 +1,32 @@
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks';
+import source from './OrderList.tsx?raw';
+import * as Stories from './OrderList.stories';
+
+<Meta of={Stories} />
+
+# Order list
+
+Przykładowy widok ERP: **PageHeader**, **FilterBar** i **DataTable** razem. To wzór do skopiowania, a nie gotowy komponent. Dane są zmyślone.
+
+<Canvas of={Stories.Default} story={{ inline: false, height: '900px' }} />
+
+## Co tu działa
+
+- wyszukiwarka i dwa filtry naraz, usuwanie filtrów pojedynczo lub wszystkich,
+- sortowanie po każdej kolumnie i zmiana strony,
+- zaznaczanie wierszy i akcja zbiorcza „Archiwizuj zamówienia”.
+
+Przyciski w nagłówku i linki do zamówień pokazują tylko wygląd.
+
+## Podział odpowiedzialności
+
+- **Widok (aplikacja)** trzyma filtry, stronę i zaznaczenie oraz filtruje dane.
+- **Wzorce** pokazują stan i zgłaszają zdarzenia. Nie pobierają danych i nie znają routera.
+
+## Kod widoku
+
+<Source code={source} language="tsx" />
+
+## Changelog
+
+**0.4.0:** nowy widok.
