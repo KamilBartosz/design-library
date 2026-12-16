@@ -39,6 +39,8 @@ const pairs: Pair[] = [
     ['default', 'hover', 'pressed'].map((state): Pair => [`${role}.on`, `${role}.${state}`, TEXT]),
   ),
   ['action.primary.default', 'bg.surface', UI],
+  // Remove icon in a chip.
+  ['text.secondary', 'action.neutral.default', UI],
   ['accent.text', 'bg.surface', TEXT],
   ['accent.text', 'accent.subtle', TEXT],
   ...feedback.flatMap((role): Pair[] => [
@@ -47,6 +49,8 @@ const pairs: Pair[] = [
     // The theme maps `icon` to `palette.*.main`: helper text and filled buttons.
     [`${role}.icon`, 'bg.surface', TEXT],
     ['text.inverse', `${role}.icon`, TEXT],
+    // Hover of filled buttons (`palette.*.dark`).
+    ['text.inverse', `${role}.text`, TEXT],
   ]),
   ...status.map((role): Pair => [`${role}.text`, `${role}.bg`, TEXT]),
 ];

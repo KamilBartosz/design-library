@@ -1,0 +1,78 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { PropsTable } from '../../docs/PropsTable';
+import * as Stories from './Dialog.stories';
+
+<Meta of={Stories} />
+
+# Dialog
+
+Okno, które zatrzymuje pracę i prosi o decyzję lub krótkie zadanie.
+
+<Canvas of={Stories.Confirmation} />
+
+## Kiedy używać
+
+- **Używaj** do potwierdzania akcji z ważnymi skutkami i do krótkich formularzy (do ok. 5 pól).
+- **Nie używaj** do informacji o sukcesie (**Alert**), do długich formularzy (osobny widok) ani do potwierdzania akcji, które łatwo cofnąć.
+
+## Anatomia
+
+Tytuł, treść, akcje. Na telefonie okno ma pełną szerokość i jest przy dolnej krawędzi, a przyciski stoją jeden pod drugim.
+
+## Warianty
+
+### Formularz
+
+`maxWidth="sm"` daje więcej miejsca na pola. Przycisk łączy się z formularzem przez `form`.
+
+<Canvas of={Stories.Form} />
+
+### Akcja niszcząca
+
+Rola `alertdialog`, przycisk `error` i focus na bezpiecznej opcji.
+
+<Canvas of={Stories.Destructive} />
+
+## Zasady treści
+
+- Tytuł to pytanie lub nazwa zadania: „Usunąć szkic faktury?”, nie „Uwaga!”.
+- Treść mówi o skutku: co zniknie, czego nie da się cofnąć.
+- Przycisk powtarza czynność z tytułu: „Usuń fakturę”, nie „Tak”.
+
+## Dostępność
+
+- **Esc** i kliknięcie poza oknem wywołują `onClose`. Focus zostaje w oknie i po zamknięciu wraca na element, który je otworzył.
+- Tytuł jest nazwą okna, a zwykły tekst w treści jego opisem.
+- W formularzu ustaw `autoFocus` na pierwszym polu.
+
+## Propsy
+
+<PropsTable of={Stories} />
+
+Pozostałe propsy: [MUI Dialog](https://mui.com/material-ui/api/dialog/).
+
+## Kod
+
+```tsx
+import { Button } from '@/components/Button';
+import { Dialog } from '@/components/Dialog';
+
+<Dialog
+  open={open}
+  onClose={close}
+  role="alertdialog"
+  title="Usunąć szkic faktury?"
+  actions={
+    <>
+      <Button variant="text" onClick={close} autoFocus>Zachowaj szkic</Button>
+      <Button color="error" onClick={remove}>Usuń fakturę</Button>
+    </>
+  }
+>
+  Stracisz 12 pozycji. Tej operacji nie można cofnąć.
+</Dialog>
+```
+
+## Changelog
+
+**0.3.0:** nowy komponent.
