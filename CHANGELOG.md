@@ -4,6 +4,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie:
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-16
+
+### Dodane
+- **Biblioteka w Figmie:** zmienne (Light/Dark, Compact/Comfortable), style tekstu i cieni, 8 komponentów, wzorce ERP i makieta „Lista zamówień”.
+- Link do Figmy na stronie Docs każdego komponentu i wzorca oraz podgląd w panelu **Design** (`@storybook/addon-designs`).
+- Zasada aktualizacji Figmy w `DESIGN.md`.
+
 ### Zmienione
 - **Storybook:** logo Design Library w panelu bocznym (wersja jasna lub ciemna zależnie od motywu systemu) i własny favicon.
 

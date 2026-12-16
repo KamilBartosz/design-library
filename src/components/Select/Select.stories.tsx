@@ -2,6 +2,7 @@ import Box from '@mui/material/Box';
 import { expect, fn, screen, waitFor } from 'storybook/test';
 import { ownProps } from '../../../.storybook/ownProps';
 import preview from '../../../.storybook/preview';
+import { figmaDesign } from '../../docs/figma';
 import { Select } from './Select';
 
 const warehouses = [
@@ -15,22 +16,25 @@ const meta = preview.meta({
   title: 'Components/Select',
   component: Select,
   tags: ['new'],
-  parameters: ownProps(Select, [
-    'options',
-    'label',
-    'value',
-    'defaultValue',
-    'onChange',
-    'emptyLabel',
-    'noOptionsText',
-    'helperText',
-    'error',
-    'required',
-    'disabled',
-    'readOnly',
-    'fullWidth',
-    'slotProps',
-  ]),
+  parameters: {
+    ...ownProps(Select, [
+      'options',
+      'label',
+      'value',
+      'defaultValue',
+      'onChange',
+      'emptyLabel',
+      'noOptionsText',
+      'helperText',
+      'error',
+      'required',
+      'disabled',
+      'readOnly',
+      'fullWidth',
+      'slotProps',
+    ]),
+    ...figmaDesign('Select'),
+  },
   args: {
     label: 'Magazyn',
     options: warehouses,

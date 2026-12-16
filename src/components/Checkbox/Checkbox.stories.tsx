@@ -3,24 +3,28 @@ import Stack from '@mui/material/Stack';
 import { expect, fn } from 'storybook/test';
 import { ownProps } from '../../../.storybook/ownProps';
 import preview from '../../../.storybook/preview';
+import { figmaDesign } from '../../docs/figma';
 import { Checkbox } from './Checkbox';
 
 const meta = preview.meta({
   title: 'Components/Checkbox',
   component: Checkbox,
   tags: ['new'],
-  parameters: ownProps(Checkbox, [
-    'label',
-    'checked',
-    'defaultChecked',
-    'onChange',
-    'indeterminate',
-    'helperText',
-    'error',
-    'required',
-    'disabled',
-    'slotProps',
-  ]),
+  parameters: {
+    ...ownProps(Checkbox, [
+      'label',
+      'checked',
+      'defaultChecked',
+      'onChange',
+      'indeterminate',
+      'helperText',
+      'error',
+      'required',
+      'disabled',
+      'slotProps',
+    ]),
+    ...figmaDesign('Checkbox'),
+  },
   args: { label: 'Dołącz fakturę do przesyłki', onChange: fn() },
 });
 

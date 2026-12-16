@@ -1,5 +1,6 @@
 import { definePreview } from '@storybook/react-vite';
 import addonA11y from '@storybook/addon-a11y';
+import addonDesigns from '@storybook/addon-designs';
 import addonDocs from '@storybook/addon-docs';
 import addonThemes from '@storybook/addon-themes';
 import addonPseudoStates from 'storybook-addon-pseudo-states';
@@ -15,7 +16,14 @@ import '@fontsource/roboto-mono/400.css';
 import { globalTypes, initialGlobals, withAppTheme } from './withAppTheme';
 
 export default definePreview({
-  addons: [addonDocs(), addonA11y(), addonThemes(), addonPseudoStates(), addonTagBadges()],
+  addons: [
+    addonDocs(),
+    addonA11y(),
+    addonThemes(),
+    addonDesigns(),
+    addonPseudoStates(),
+    addonTagBadges(),
+  ],
   globalTypes,
   initialGlobals,
   decorators: [

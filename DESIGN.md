@@ -98,5 +98,18 @@ Komponenty zależne od kraju przyjmują `locale` lub `format` jako prop, więc p
 - **Badge:** tag `new` lub `updated` w story przez **30 dni** od zmiany, z linkiem do changelogu.
 - **Zmiany:** przez PR; zmiany wizualne i UX akceptuje projektant, zmiany w kodzie opiekun po stronie dev.
 
+### Aktualizacja Figmy
+Źródłem prawdy jest kod. Biblioteka: [Design Library w Figmie](https://www.figma.com/design/re4crpJNAbCEwv04iKNXsM/Design-Library).
+1. **Najpierw kod:** zmiana w `src/`, PR, akceptacja i wpis w `CHANGELOG.md`.
+2. **Potem Figma:** projektant wprowadza tę samą zmianę w bibliotece, przed wydaniem wersji, i zmienia numer wersji na stronie Cover.
+3. **Pomysł z Figmy** to propozycja, dopóki nie trafi do kodu. Rób go na osobnej stronie lub w kopii pliku.
+
+Jak sprawdzić zgodność:
+- **Zmienne:** porównaj nazwy i wartości w obu trybach z `src/tokens/` (Claude z podłączoną Figmą zrobi to skryptem).
+- **Wygląd:** zestaw ramkę „Preview” komponentu ze stories w Light/Comfortable i Dark/Compact.
+- **Linki:** nowy komponent dopisz w `src/docs/figma.ts`. Nie usuwaj i nie odtwarzaj komponentu w Figmie, bo zmieni się jego `node-id` i link przestanie działać.
+
+Tylko w Figmie istnieją: zmienne `elevation/*`, `state/*` i `density/checkbox-padding`, styl tekstu `link` oraz właściwości `filled`, `active` i `mobile`. W kodzie te wartości wynikają z MUI, treści pola lub szerokości ekranu.
+
 ## 8. Mobile (po kursie)
 Osobna biblioteka komponentów (React Native + React Native Paper / Material 3, terminale Zebra) na **tych samych tokenach global i semantic**. Specyfika: duże pola dotykowe, wysoki kontrast, wzorzec skanowania, obsługa fizycznych klawiszy.

@@ -2,21 +2,25 @@ import Stack from '@mui/material/Stack';
 import { expect, fn } from 'storybook/test';
 import { ownProps } from '../../../.storybook/ownProps';
 import preview from '../../../.storybook/preview';
+import { figmaDesign } from '../../docs/figma';
 import { Switch } from './Switch';
 
 const meta = preview.meta({
   title: 'Components/Switch',
   component: Switch,
   tags: ['new'],
-  parameters: ownProps(Switch, [
-    'label',
-    'checked',
-    'defaultChecked',
-    'onChange',
-    'helperText',
-    'disabled',
-    'slotProps',
-  ]),
+  parameters: {
+    ...ownProps(Switch, [
+      'label',
+      'checked',
+      'defaultChecked',
+      'onChange',
+      'helperText',
+      'disabled',
+      'slotProps',
+    ]),
+    ...figmaDesign('Switch'),
+  },
   args: { label: 'Powiadomienia o nowych zamówieniach', onChange: fn() },
 });
 

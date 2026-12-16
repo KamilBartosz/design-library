@@ -3,13 +3,17 @@ import Stack from '@mui/material/Stack';
 import { expect, fn } from 'storybook/test';
 import { ownProps } from '../../../.storybook/ownProps';
 import preview from '../../../.storybook/preview';
+import { figmaDesign } from '../../docs/figma';
 import { Chip } from './Chip';
 
 const meta = preview.meta({
   title: 'Components/Chip',
   component: Chip,
   tags: ['new'],
-  parameters: ownProps(Chip, ['label', 'status', 'icon', 'onClick', 'onDelete', 'disabled']),
+  parameters: {
+    ...ownProps(Chip, ['label', 'status', 'icon', 'onClick', 'onDelete', 'disabled']),
+    ...figmaDesign('Chip'),
+  },
   args: { label: 'Magazyn Północ' },
 });
 
