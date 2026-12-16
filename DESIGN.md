@@ -54,7 +54,7 @@ Komponenty korzystają z warstwy **semantic** (lub component), nigdy z global.
 - **Elevation:** 0–4 (cienie), w trybie dark jaśniejsze tło zamiast cienia.
 - **Motion:** `fast 100ms`, `normal 200ms`, `slow 300ms`; respektuj `prefers-reduced-motion`.
 - **Breakpoints:** domyślne MUI (xs 0, sm 600, md 900, lg 1200, xl 1536).
-- **Gęstość:** compact (pole 32px, wiersz tabeli 36px) / comfortable (pole 40px, wiersz 52px).
+- **Gęstość:** compact (pole 32px, wiersz tabeli 36px) / comfortable (pole 40px, wiersz 52px). Przyciski `medium` mają wysokość pola. Gęstość ustawia motyw, komponenty jej nie znają.
 
 ## 3. Stany komponentów
 Każdy interaktywny komponent obsługuje (jeśli dotyczy): **default, hover, focus-visible, active/pressed, selected, disabled, read-only, loading, error, empty**.

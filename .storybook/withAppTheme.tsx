@@ -2,6 +2,7 @@ import { DecoratorHelpers } from '@storybook/addon-themes';
 import CssBaseline from '@mui/material/CssBaseline';
 import { ThemeProvider, type Theme } from '@mui/material/styles';
 import type { Decorator } from '@storybook/react-vite';
+import type { Locale } from '../src/i18n';
 import { createAppTheme } from '../src/theme';
 import { semantic, type Density, type SemanticTokens } from '../src/tokens';
 
@@ -30,23 +31,35 @@ export const globalTypes = {
       dynamicTitle: true,
     },
   },
+  locale: {
+    description: 'Język i formaty',
+    toolbar: {
+      title: 'Język',
+      icon: 'globe' as const,
+      items: [
+        { value: 'pl-PL', title: 'pl-PL' },
+        { value: 'en-US', title: 'en-US' },
+      ],
+      dynamicTitle: true,
+    },
+  },
 };
 
-export const initialGlobals = { density: 'comfortable' };
+export const initialGlobals = { density: 'comfortable', locale: 'pl-PL' };
 
 const cache = new Map<string, Theme>();
 
-function getTheme(name: string, density: Density): Theme {
-  const key = `${name}|${density}`;
+function getTheme(name: string, density: Density, locale: Locale): Theme {
+  const key = `${name}|${density}|${locale}`;
   let theme = cache.get(key);
   if (!theme) {
-    theme = createAppTheme(colorThemes[name] ?? colorThemes[DEFAULT_THEME], { density });
+    theme = createAppTheme(colorThemes[name] ?? colorThemes[DEFAULT_THEME], { density, locale });
     cache.set(key, theme);
   }
   return theme;
 }
 
-/** `withThemeFromJSXProvider` picks from a fixed list; here the theme is color × density. */
+/** `withThemeFromJSXProvider` picks from a fixed list; here the theme is color × density × locale. */
 export const withAppTheme = (): Decorator => {
   initializeThemeState(Object.keys(colorThemes), DEFAULT_THEME);
 
@@ -54,7 +67,7 @@ export const withAppTheme = (): Decorator => {
     const name =
       context.parameters.themes?.themeOverride || pluckThemeFromContext(context) || DEFAULT_THEME;
     return (
-      <ThemeProvider theme={getTheme(name, context.globals.density)}>
+      <ThemeProvider theme={getTheme(name, context.globals.density, context.globals.locale)}>
         <CssBaseline />
         <Story />
       </ThemeProvider>

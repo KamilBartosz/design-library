@@ -15,7 +15,7 @@ export default defineMain({
       order: [
         'Introduction',
         'Foundations',
-        ['Colors', 'Typography', 'Spacing', 'Radius', 'Elevation', 'Tokens', 'MUI'],
+        ['Colors', 'Typography', 'Spacing', 'Radius', 'Elevation', 'Language', 'Tokens', 'MUI'],
         'Components',
         'ERP Patterns',
         'Mobile',
