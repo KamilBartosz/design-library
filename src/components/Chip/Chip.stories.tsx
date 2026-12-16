@@ -56,7 +56,8 @@ export const Hover = meta.story({
 });
 
 export const Focus = meta.story({
-  args: { label: 'Filtr: pilne', onClick: fn() },
+  // Keeps the ring after a click elsewhere; normally it shows only for the keyboard.
+  args: { className: 'Mui-focusVisible', label: 'Filtr: pilne', onClick: fn() },
   play: async ({ canvas, userEvent }) => {
     await userEvent.tab();
     await expect(canvas.getByRole('button')).toHaveFocus();

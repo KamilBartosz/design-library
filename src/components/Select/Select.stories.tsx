@@ -111,7 +111,8 @@ export const Hover = meta.story({
 });
 
 export const Focus = meta.story({
-  args: { defaultValue: 'north' },
+  // `focused` keeps the look after a click elsewhere.
+  args: { defaultValue: 'north', focused: true },
   play: async ({ canvas, userEvent }) => {
     await userEvent.tab();
     await expect(canvas.getByRole('combobox')).toHaveFocus();
@@ -143,4 +144,8 @@ export const ReadOnly = meta.story({
     // Leave the field, so the story shows the resting state.
     await userEvent.tab();
   },
+});
+
+export const ReadOnlyFocus = meta.story({
+  args: { defaultValue: 'north', readOnly: true, focused: true },
 });

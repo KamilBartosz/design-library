@@ -39,6 +39,7 @@ Komponenty korzystają z warstwy **semantic** (lub component), nigdy z global.
   - `color.action.primary.default` = prawie czarny (`color.neutral.900` ≈ `#1D1D1F`, ok. 17:1 z białym). W trybie dark odwrotnie: jasne tło, ciemny tekst.
   - `color.accent.*` = `#F47521`: wypełnienia i badge z ciemnym tekstem. Cienkie wskaźniki (podkreślenie zakładki, przełączniki) i focus w trybie light używają ciemniejszego `color.orange.600` (`accent.strong`, `border.focus`), bo `#F47521` na białym nie ma 3:1.
   - Tekst lub link w kolorze marki na białym = `color.orange.700` = `#AD4E0E` (ok. 5.4:1). Sam `#F47521` z białym tekstem ma tylko ok. 2.8:1, więc **nie spełnia AA**.
+  - W MUI: `primary` = akcja główna, `secondary` = neutralny, `accent` = kolor marki. Pomarańcz nigdy nie jest „secondary”, bo przyciąga wzrok mocniej niż czarny.
   - **Alternatywa A** (pomarańczowe przyciski `orange.700`) do porównania w Storybooku jako drugi motyw. Zmiana dotyczy tylko mapowania `action.primary`.
 - Neutral: chłodne szarości (50–900, plus `0` = biały i `950` = tło trybu dark); feedback: zielony, bursztynowy, czerwony, niebieski. Error musi być wyraźnie odróżnialny od primary (pomarańcz i czerwień są blisko).
 - Każda para tekst/tło: kontrast ≥ 4.5:1 (tekst), ≥ 3:1 (elementy UI, focus).

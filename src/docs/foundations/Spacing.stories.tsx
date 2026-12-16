@@ -20,7 +20,7 @@ export const Scale = meta.story({
           <TokenName>space.{name}</TokenName>,
           `${value} px`,
           <TokenName>theme.spacing({name})</TokenName>,
-          <Box aria-hidden sx={{ width: `${value}px`, py: 2, bgcolor: 'secondary.main' }} />,
+          <Box aria-hidden sx={{ width: `${value}px`, py: 2, bgcolor: 'accent.main' }} />,
         ],
       }))}
     />

@@ -6,8 +6,8 @@ export interface ButtonProps extends MuiButtonProps {
   children?: ReactNode;
   /** `contained`: main action, `outlined`: secondary, `text`: least important. */
   variant?: 'contained' | 'outlined' | 'text';
-  /** `primary`: default, `secondary`: brand accent, `error`: destructive action. */
-  color?: 'primary' | 'secondary' | 'error' | 'inherit';
+  /** `primary`: default, `secondary`: neutral, less important, `accent`: brand color, `error`: destructive action. */
+  color?: 'primary' | 'secondary' | 'accent' | 'error' | 'inherit';
   /** `medium` has the same height as fields. Heights come from the density of the theme. */
   size?: 'small' | 'medium' | 'large';
   /** Icon before the text. */

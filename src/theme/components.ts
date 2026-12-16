@@ -85,8 +85,18 @@ export function createComponents(
             { props: { size: 'large' }, style: { minHeight: density['control-height-lg'] } },
             {
               props: ({ ownerState }) =>
-                ownerState.color === 'secondary' && ownerState.variant !== 'contained',
+                ownerState.color === 'accent' && ownerState.variant !== 'contained',
               style: { color: component.button.accent.text },
+            },
+            {
+              props: { color: 'secondary', variant: 'contained' },
+              style: {
+                color: component.button.secondary.text,
+                '&:not(.Mui-disabled)': { backgroundColor: component.button.secondary.bg },
+                '&:not(.Mui-disabled):hover': {
+                  backgroundColor: component.button.secondary.hover,
+                },
+              },
             },
           ],
         },
@@ -119,6 +129,12 @@ export function createComponents(
             '&:not(.Mui-focused) .MuiOutlinedInput-notchedOutline': {
               borderColor: 'transparent',
               borderBottomColor: color.border.default,
+              borderRadius: 0,
+            },
+            // Focus stays visible (WCAG 2.4.7), but neutral: the orange box means "you can type".
+            '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+              borderColor: 'transparent',
+              borderBottomColor: color.text.primary,
               borderRadius: 0,
             },
             '& .MuiSelect-select': { cursor: 'default' },

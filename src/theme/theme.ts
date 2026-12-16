@@ -74,7 +74,14 @@ export function createAppTheme(
         light: action.primary.pressed,
         contrastText: action.primary.on,
       },
+      // Neutral: the brand color must not compete with the main action.
       secondary: {
+        main: color.text.secondary,
+        dark: color.text.primary,
+        light: color.border.strong,
+        contrastText: color.text.inverse,
+      },
+      accent: {
         main: accent.default,
         dark: accent.hover,
         light: accent.pressed,

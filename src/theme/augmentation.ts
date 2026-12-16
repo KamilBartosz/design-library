@@ -28,10 +28,23 @@ declare module '@mui/material/styles' {
     locale?: Locale;
     tokens?: ThemeTokens;
   }
+  /** Brand color. Separate from `secondary`, which is neutral. */
+  interface Palette {
+    accent: Palette['primary'];
+  }
+  interface PaletteOptions {
+    accent?: PaletteOptions['primary'];
+  }
   interface TypographyVariants extends CustomVariants<CSSProperties> {}
   interface TypographyVariantsOptions extends Partial<CustomVariants<CSSProperties>> {}
 }
 
 declare module '@mui/material/Typography' {
   interface TypographyPropsVariantOverrides extends CustomVariants<true> {}
+}
+
+declare module '@mui/material/Button' {
+  interface ButtonPropsColorOverrides {
+    accent: true;
+  }
 }

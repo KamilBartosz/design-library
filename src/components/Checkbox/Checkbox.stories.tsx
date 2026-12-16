@@ -90,6 +90,8 @@ export const Hover = meta.story({
 });
 
 export const Focus = meta.story({
+  // Keeps the ring after a click elsewhere; normally it shows only for the keyboard.
+  args: { className: 'Mui-focusVisible' },
   play: async ({ canvas, userEvent }) => {
     await userEvent.tab();
     await expect(canvas.getByRole('checkbox')).toHaveFocus();

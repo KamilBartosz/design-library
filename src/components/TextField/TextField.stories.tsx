@@ -73,7 +73,8 @@ export const Hover = meta.story({
 });
 
 export const Focus = meta.story({
-  args: { defaultValue: 'ZAM/2026/0123' },
+  // `focused` keeps the look after a click elsewhere.
+  args: { defaultValue: 'ZAM/2026/0123', focused: true },
   play: async ({ canvas, userEvent }) => {
     await userEvent.tab();
     await expect(canvas.getByRole('textbox')).toHaveFocus();
@@ -146,4 +147,8 @@ export const FormRow = meta.story({
     const button = canvas.getByRole('button', { name: 'Szukaj' });
     await expect(button.offsetHeight).toBe(field.offsetHeight);
   },
+});
+
+export const ReadOnlyFocus = meta.story({
+  args: { defaultValue: 'ZAM/2026/0123', readOnly: true, focused: true },
 });

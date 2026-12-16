@@ -14,6 +14,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie:
 
 ### Zmienione
 - **Button:** wysokość zależy od gęstości i jest równa wysokości pól, kolor `error` dla akcji niszczących, obsługa `ref` w React 18, pełna dokumentacja.
+- **Kolory MUI:** `secondary` jest teraz neutralny, a kolor marki ma osobną nazwę `accent` (`color="accent"`, `palette.accent`), żeby nie konkurował z akcją główną.
 - Obramowanie pól używa `border.strong` (3:1), a focus `border.focus`.
 - Focus kontrolek to tylko obrys, bez pulsującego tła MUI.
 

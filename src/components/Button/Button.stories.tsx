@@ -32,7 +32,7 @@ const meta = preview.meta({
   },
   argTypes: {
     variant: { control: 'inline-radio', options: ['contained', 'outlined', 'text'] },
-    color: { control: 'inline-radio', options: ['primary', 'secondary', 'error'] },
+    color: { control: 'inline-radio', options: ['primary', 'secondary', 'accent', 'error'] },
     size: { control: 'inline-radio', options: ['small', 'medium', 'large'] },
   },
 });
@@ -58,8 +58,19 @@ const renderVariants = (args: ComponentProps<typeof Button>) => (
 
 export const Variants = meta.story({ render: renderVariants });
 
+export const Secondary = meta.story({
+  render: (args) => (
+    <Stack direction="row" useFlexGap spacing={2} sx={{ flexWrap: 'wrap' }}>
+      <Button {...args} />
+      <Button {...args} color="secondary">
+        Zapisz szkic
+      </Button>
+    </Stack>
+  ),
+});
+
 export const Accent = meta.story({
-  args: { color: 'secondary', children: 'Dodaj pozycję' },
+  args: { color: 'accent', children: 'Dodaj pozycję' },
 });
 
 export const Destructive = meta.story({
@@ -105,6 +116,8 @@ export const Hover = meta.story({
 });
 
 export const Focus = meta.story({
+  // Keeps the ring after a click elsewhere; normally it shows only for the keyboard.
+  args: { className: 'Mui-focusVisible' },
   play: async ({ canvas, userEvent }) => {
     await userEvent.tab();
     await expect(canvas.getByRole('button')).toHaveFocus();

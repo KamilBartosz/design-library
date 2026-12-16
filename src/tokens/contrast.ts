@@ -39,6 +39,7 @@ const pairs: Pair[] = [
     ['default', 'hover', 'pressed'].map((state): Pair => [`${role}.on`, `${role}.${state}`, TEXT]),
   ),
   ['action.primary.default', 'bg.surface', UI],
+  ['text.inverse', 'text.secondary', TEXT],
   // Remove icon in a chip.
   ['text.secondary', 'action.neutral.default', UI],
   ['accent.text', 'bg.surface', TEXT],
