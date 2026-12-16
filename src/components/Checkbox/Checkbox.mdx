@@ -1,0 +1,80 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { PropsTable } from '../../docs/PropsTable';
+import * as Stories from './Checkbox.stories';
+
+<Meta of={Stories} />
+
+# Checkbox
+
+Zaznaczenie opcji, które zaczyna działać po zapisaniu formularza.
+
+<Canvas of={Stories.Default} />
+
+## Kiedy używać
+
+- **Używaj** do zgód i opcji w formularzu, do wyboru wielu pozycji z listy i do zaznaczania wierszy tabeli.
+- **Nie używaj**, gdy zmiana ma zadziałać od razu: wybierz **Switch**. Gdy można wybrać tylko jedną z kilku opcji, wybierz **Select**.
+
+**Checkbox czy Switch?** Jeśli na ekranie jest przycisk „Zapisz”, użyj Checkboxa. Switch działa natychmiast, jak włącznik światła.
+
+## Anatomia
+
+Pole, etykieta, opcjonalny tekst pomocniczy.
+
+## Stany
+
+### Zaznaczony
+
+<Canvas of={Stories.Checked} />
+
+### Częściowo zaznaczony
+
+Pole nadrzędne, gdy zaznaczono tylko część grupy.
+
+<Canvas of={Stories.Indeterminate} />
+
+### Tekst pomocniczy
+
+<Canvas of={Stories.HelperText} />
+
+### Błąd
+
+<Canvas of={Stories.ErrorState} />
+
+### Disabled
+
+<Canvas of={Stories.Disabled} />
+
+Checkbox nie ma stanu read-only, bo HTML go nie przewiduje. W podglądzie dokumentu pokaż wartość tekstem: „Faktura: tak”.
+
+## Zasady treści
+
+- Etykieta opisuje stan po zaznaczeniu i jest twierdząca: „Dołącz fakturę”, nie „Nie dołączaj faktury”.
+
+## Dostępność
+
+- **Tab** przenosi focus, **Spacja** zmienia stan. Klikalna jest także etykieta.
+- Cel kliknięcia ma 32 px w compact i 40 px w comfortable.
+- Bez widocznej etykiety (wiersz tabeli) podaj nazwę: `slotProps={{ input: { 'aria-label': 'Zaznacz zamówienie 123' } }}`.
+
+## Propsy
+
+<PropsTable of={Stories} />
+
+Pozostałe propsy: [MUI Checkbox](https://mui.com/material-ui/api/checkbox/).
+
+## Kod
+
+```tsx
+import { Checkbox } from '@/components/Checkbox';
+
+<Checkbox
+  label="Dołącz fakturę do przesyłki"
+  checked={withInvoice}
+  onChange={(event) => setWithInvoice(event.target.checked)}
+/>
+```
+
+## Changelog
+
+**0.3.0:** nowy komponent.

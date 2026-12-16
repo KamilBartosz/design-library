@@ -1,4 +1,6 @@
-import { createTheme, type Theme } from '@mui/material/styles';
+import { enUS, plPL } from '@mui/material/locale';
+import { createTheme, type Theme, type ThemeOptions } from '@mui/material/styles';
+import { DEFAULT_LOCALE, type Locale } from '../i18n/messages';
 import {
   density as densityTokens,
   global,
@@ -13,6 +15,8 @@ type TypographyName = keyof typeof global.typography;
 type FeedbackColor = SemanticTokens['color']['feedback']['error'];
 
 const HTML_FONT_SIZE = 16;
+
+const muiLocales = { 'pl-PL': plPL, 'en-US': enUS } satisfies Record<Locale, object>;
 
 const textStyle = (name: TypographyName) => {
   const { family, size, lineHeight, weight } = global.typography[name];
@@ -38,6 +42,8 @@ const toMuiShadows = (elevation: SemanticTokens['elevation']) =>
 export interface AppThemeOptions {
   /** Height of fields, buttons and table rows. Default: `comfortable`. */
   density?: Density;
+  /** Language of the texts built into MUI and the library. Default: `pl-PL`. */
+  locale?: Locale;
 }
 
 /**
@@ -46,7 +52,7 @@ export interface AppThemeOptions {
  */
 export function createAppTheme(
   { mode, color, elevation }: SemanticTokens,
-  { density = 'comfortable' }: AppThemeOptions = {},
+  { density = 'comfortable', locale = DEFAULT_LOCALE }: AppThemeOptions = {},
 ): Theme {
   const { action, accent, feedback } = color;
   const { duration, easing } = global.motion;
@@ -58,7 +64,7 @@ export function createAppTheme(
     contrastText: color.text.inverse,
   });
 
-  return createTheme({
+  const options: ThemeOptions = {
     palette: {
       mode,
       primary: {
@@ -144,7 +150,10 @@ export function createAppTheme(
       activeDensity: density,
       radius: global.radius,
     },
-  });
+    locale,
+  };
+
+  return createTheme(options, muiLocales[locale]);
 }
 
 export const lightTheme = createAppTheme(semantic.light);

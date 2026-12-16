@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import type { Locale } from '../i18n/messages';
 import type { Density, DensityTokens, SemanticTokens } from '../tokens';
 
 /** Tokens without a matching MUI theme key (e.g. `theme.tokens.color.status.draft.bg`). */
@@ -19,9 +20,12 @@ interface CustomVariants<T> {
 
 declare module '@mui/material/styles' {
   interface Theme {
+    /** Language of the texts built into the library and MUI. */
+    locale?: Locale;
     tokens: ThemeTokens;
   }
   interface ThemeOptions {
+    locale?: Locale;
     tokens?: ThemeTokens;
   }
   interface TypographyVariants extends CustomVariants<CSSProperties> {}

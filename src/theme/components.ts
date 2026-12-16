@@ -7,6 +7,14 @@ const { borderWidth, space, typography } = global;
 const INPUT_LINE = 1.4375;
 const INPUT_PADDING_X = space[3];
 const ICON_SIZE = space[6];
+const CHECKBOX_SIZE = space[5];
+/** Switch: the thumb moves inside the track with an equal gap on each side. */
+const SWITCH = { width: 36, height: 20, thumb: 14, paddingX: space[2] };
+
+const textSize = (name: 'body-sm' | 'label') => ({
+  fontSize: `${typography[name].size / 16}rem`,
+  lineHeight: typography[name].lineHeight / typography[name].size,
+});
 
 /** Centers content of height `content` in a control of height `height`. */
 const center = (height: number, content: number) => (height - content) / 2;
@@ -22,6 +30,8 @@ export function createComponents(
   const component = componentTokens(color);
   const fieldHeight = density['field-height'];
   const inputPaddingY = `calc((${fieldHeight}px - ${INPUT_LINE}em) / 2)`;
+  const checkboxPadding = center(fieldHeight, CHECKBOX_SIZE);
+  const switchGap = center(SWITCH.height, SWITCH.thumb);
   const labelScale = typography.label.size / typography['body-md'].size;
 
   return {
@@ -93,6 +103,20 @@ export function createComponents(
           '&.Mui-focused:not(.Mui-error) .MuiOutlinedInput-notchedOutline': {
             borderColor: color.border.focus,
           },
+          '&.Mui-disabled': {
+            backgroundColor: color.bg.subtle,
+            '& .MuiOutlinedInput-notchedOutline': { borderColor: color.border.default },
+          },
+          // Read-only: plain text with a thin line, no box to type in.
+          '&.MuiInputBase-readOnly': {
+            '&:not(.Mui-focused) .MuiOutlinedInput-notchedOutline': {
+              borderColor: 'transparent',
+              borderBottomColor: color.border.default,
+              borderRadius: 0,
+            },
+            '& .MuiSelect-select': { cursor: 'default' },
+            '& .MuiSelect-icon': { display: 'none' },
+          },
           variants: [
             {
               props: ({ ownerState }) => Boolean(ownerState.startAdornment),
@@ -145,6 +169,81 @@ export function createComponents(
             },
           ],
         },
+      },
+    },
+    MuiFormHelperText: {
+      styleOverrides: {
+        root: {
+          ...textSize('body-sm'),
+          variants: [
+            {
+              props: ({ ownerState }) => Boolean(ownerState.contained),
+              style: { marginInline: INPUT_PADDING_X },
+            },
+          ],
+          // Under a checkbox or switch: aligned with the label text.
+          '.MuiFormControlLabel-root + &': {
+            marginTop: 0,
+            marginLeft: CHECKBOX_SIZE + checkboxPadding,
+          },
+          '.MuiFormControlLabel-root:has(.MuiSwitch-root) + &': {
+            marginLeft: SWITCH.width + SWITCH.paddingX,
+          },
+        },
+      },
+    },
+    MuiFormControlLabel: {
+      styleOverrides: {
+        root: {
+          // Aligns the box with the edge of the fields.
+          marginLeft: -checkboxPadding,
+          '&:has(.MuiSwitch-root)': { marginLeft: -SWITCH.paddingX },
+        },
+      },
+    },
+    MuiCheckbox: {
+      // The focus ring is enough; the pulsing ripple covers the control color.
+      defaultProps: { disableFocusRipple: true },
+      styleOverrides: {
+        root: {
+          padding: checkboxPadding,
+          '& .MuiSvgIcon-root': { fontSize: CHECKBOX_SIZE },
+          variants: [
+            {
+              props: { color: 'error' },
+              style: { '&:not(.Mui-disabled)': { color: color.feedback.error.icon } },
+            },
+          ],
+        },
+      },
+    },
+    MuiSwitch: {
+      // The focus ring is enough; the pulsing ripple covers the control color.
+      defaultProps: { disableFocusRipple: true },
+      styleOverrides: {
+        root: {
+          width: SWITCH.width + 2 * SWITCH.paddingX,
+          height: fieldHeight,
+          padding: `${center(fieldHeight, SWITCH.height)}px ${SWITCH.paddingX}px`,
+        },
+        switchBase: {
+          padding: `${center(fieldHeight, SWITCH.thumb)}px ${SWITCH.paddingX + switchGap}px`,
+          color: color.bg.surface,
+          '&:hover, &.Mui-checked:hover': { backgroundColor: 'transparent' },
+          '& + .MuiSwitch-track': { backgroundColor: color.border.strong },
+          '&.Mui-checked': {
+            color: color.bg.surface,
+            transform: `translateX(${SWITCH.width - SWITCH.height}px)`,
+            // `accent.default` is below 3:1 on white.
+            '& + .MuiSwitch-track': { backgroundColor: color.accent.strong },
+          },
+          '&.Mui-disabled, &.Mui-checked.Mui-disabled': {
+            color: color.bg.surface,
+            '& + .MuiSwitch-track': { backgroundColor: color.action.primary.disabled },
+          },
+        },
+        thumb: { width: SWITCH.thumb, height: SWITCH.thumb, boxShadow: 'none' },
+        track: { borderRadius: SWITCH.height / 2 },
       },
     },
     MuiMenuItem: {
