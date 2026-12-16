@@ -2,6 +2,21 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: [SemVer](https://semver.org/lang/pl/).
 
+## [0.3.0] - 2026-12-16
+
+### Dodane
+- Komponenty **TextField**, **Select**, **Checkbox**, **Switch**, **Chip** (ze statusami dokumentów), **Alert** i **Dialog**, każdy z dokumentacją i stories dla stanów.
+- **Gęstość** compact / comfortable: `createAppTheme(tokeny, { density })` i przełącznik w toolbarze, niezależny od motywu.
+- **Język** pl-PL / en-US: `createAppTheme(tokeny, { locale })`, słownik tekstów biblioteki i przełącznik w toolbarze.
+- Funkcje `formatDate`, `formatTime`, `formatNumber` i `formatCurrency` oraz strona **Foundations / Language**.
+- Strona **Changelog** i znaczniki `new` / `updated` w menu.
+- Tokeny gęstości: `control-height-sm`, `control-height-lg`, `chip-height`.
+
+### Zmienione
+- **Button:** wysokość zależy od gęstości i jest równa wysokości pól, kolor `error` dla akcji niszczących, obsługa `ref` w React 18, pełna dokumentacja.
+- Obramowanie pól używa `border.strong` (3:1), a focus `border.focus`.
+- Focus kontrolek to tylko obrys, bez pulsującego tła MUI.
+
 ## [0.2.0] - 2026-12-16
 
 ### Dodane
