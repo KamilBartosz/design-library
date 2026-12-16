@@ -384,6 +384,60 @@ export function createComponents(
       },
     },
 
+    MuiDataGrid: {
+      defaultProps: {
+        // The grid has its own density scale; row heights come from the tokens instead.
+        rowHeight: density['table-row-height'],
+        columnHeaderHeight: density['table-row-height'],
+        pageSizeOptions: [10, 25, 50, 100],
+        // Community filters by one condition only: filtering is in `FilterBar`.
+        disableColumnFilter: true,
+        disableColumnMenu: true,
+        disableColumnSelector: true,
+        disableDensitySelector: true,
+        // Cells have links, so only the checkbox selects a row.
+        disableRowSelectionOnClick: true,
+        disableRowSelectionExcludeModel: true,
+        hideFooterSelectedRowCount: true,
+        slotProps: {
+          loadingOverlay: {
+            variant: 'linear-progress',
+            noRowsVariant: 'skeleton',
+            // Not a valid child of `role="grid"`; `DataTable` sets `aria-busy` instead.
+            'aria-hidden': true,
+          },
+        },
+      },
+      styleOverrides: {
+        root: {
+          '--DataGrid-rowBorderColor': color.border.default,
+          borderColor: color.border.default,
+          borderRadius: radius.md,
+          '& .MuiDataGrid-columnHeader, & .MuiDataGrid-cell': { paddingInline: space[3] },
+          '& .MuiDataGrid-columnHeaderCheckbox, & .MuiDataGrid-cellCheckbox': { padding: 0 },
+          '& .MuiDataGrid-columnHeaderTitle': { ...textSize('label'), fontWeight: typography.label.weight },
+          '& .MuiDataGrid-cell--textRight': { fontVariantNumeric: 'tabular-nums' },
+          // Neutral: the brand color must not mark a selected row.
+          '& .MuiDataGrid-row.Mui-selected': { backgroundColor: color.bg.subtle },
+          '@media (hover: hover)': {
+            '& .MuiDataGrid-row:hover': { backgroundColor: color.action.secondary.hover },
+            '& .MuiDataGrid-row.Mui-selected:hover': { backgroundColor: color.bg.subtle },
+          },
+          // The ring is drawn inside, because the cell clips its content. Elements inside the
+          // cell (link, checkbox) have their own ring.
+          '& .MuiDataGrid-columnHeader:focus-within, & .MuiDataGrid-cell:focus-within': {
+            outline: 'none',
+          },
+          '& .MuiDataGrid-columnHeader:focus-visible, & .MuiDataGrid-cell:focus-visible': {
+            outline: `${borderWidth.focus}px solid ${color.border.focus}`,
+            outlineOffset: -borderWidth.focus,
+          },
+          '& .MuiDataGrid-columnSeparator': { color: color.border.default },
+          '& .MuiDataGrid-footerContainer': { borderColor: color.border.default },
+        },
+      },
+    },
+
     MuiTableCell: {
       styleOverrides: {
         root: {

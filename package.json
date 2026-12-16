@@ -1,7 +1,7 @@
 {
   "name": "design-library",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -20,6 +20,7 @@
     "@fontsource/roboto-mono": "^5.3.1",
     "@mui/icons-material": "^9.6.0",
     "@mui/material": "^9.6.0",
+    "@mui/x-data-grid": "^9.19.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

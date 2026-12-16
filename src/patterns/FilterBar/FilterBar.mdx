@@ -1,0 +1,77 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { PropsTable } from '../../docs/PropsTable';
+import * as Stories from './FilterBar.stories';
+
+<Meta of={Stories} />
+
+# FilterBar
+
+Wyszukiwarka i filtry nad tabelą, z listą aktywnych filtrów i liczbą wyników.
+
+<Canvas of={Stories.Default} />
+
+## Kiedy używać
+
+- **Używaj** nad **DataTable**, gdy użytkownik zawęża listę po kilku cechach naraz.
+- **Nie używaj** przy krótkich listach, które mieszczą się na ekranie, ani przy więcej niż 4–5 filtrach. Wtedy rzadziej używane przenieś do panelu.
+
+## Anatomia
+
+Pole wyszukiwania, listy wyboru, liczba wyników, chipy aktywnych filtrów, „Wyczyść filtry”.
+
+## Stany
+
+### Aktywne filtry
+
+<Canvas of={Stories.Active} />
+
+### Ładowanie
+
+Bez `resultCount` liczba wyników znika, więc nie pokazuje starej wartości.
+
+<Canvas of={Stories.WithoutResultCount} />
+
+## Zasady treści
+
+- Etykieta wyszukiwarki mówi, co przeszukuje: „Numer lub kontrahent”, nie „Szukaj”.
+- Pozycja bez filtra to „Wszystkie…”: „Wszystkie magazyny”.
+
+## Dostępność
+
+- Pasek jest obszarem `search`, więc czytnik ekranu pozwala do niego przeskoczyć.
+- Liczba wyników jest odczytywana po każdej zmianie filtrów.
+- **Delete** na chipie usuwa filtr. Focus przechodzi na następny chip, a po ostatnim na wyszukiwarkę.
+
+## Propsy
+
+<PropsTable of={Stories} />
+
+## Kod
+
+Stan filtrów trzyma aplikacja. Po zmianie filtra wróć na pierwszą stronę tabeli.
+
+```tsx
+import { FilterBar } from '@/patterns/FilterBar';
+
+<FilterBar
+  searchLabel="Numer lub kontrahent"
+  search={filters.search}
+  onSearchChange={(search) => setFilters({ ...filters, search })}
+  filters={[
+    {
+      name: 'warehouse',
+      label: 'Magazyn',
+      value: filters.warehouse,
+      options: warehouses,
+      emptyLabel: 'Wszystkie magazyny',
+    },
+  ]}
+  onFilterChange={(name, value) => setFilters({ ...filters, [name]: value })}
+  onClear={() => setFilters(noFilters)}
+  resultCount={rows.length}
+/>
+```
+
+## Changelog
+
+**0.4.0:** nowy wzorzec.
