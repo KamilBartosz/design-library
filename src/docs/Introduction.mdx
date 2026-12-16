@@ -7,21 +7,29 @@ import { Meta } from '@storybook/addon-docs/blocks';
 Biblioteka komponentów dla systemów wewnętrznych (ERP, TMS, B2B e-commerce, strony partnerskie).
 Komponenty opierają się na [MUI](https://mui.com/) i własnych tokenach projektowych.
 
+## Zacznij tutaj
+
+**[Widok „Lista zamówień”](?path=/story/erp-patterns-order-list--default)** pokazuje bibliotekę w działaniu: nagłówek, filtry i tabelę na przykładowych danych.
+Przefiltruj zamówienia, posortuj kolumnę, zaznacz wiersze, a potem zmień motyw i gęstość w toolbarze.
+
 ## Dla kogo
 
 - **Projektant UX/UI:** sprawdza zasady (kolory, typografia, odstępy), stany komponentów i wzorce ERP.
-  Te same nazwy tokenów i komponentów trafią do Figmy.
+  Nazwy tokenów są gotowe do przeniesienia do Figmy, ale biblioteki w Figmie jeszcze nie ma.
 - **Programista:** kopiuje gotowy kod z zakładki *Docs*, sprawdza propsy i warianty w panelu *Controls*.
 
 ## Struktura menu
 
-Gotowe są **Foundations** (bez ikon), **Components** i **Changelog**. **ERP Patterns** i **Mobile** są **w budowie**.
-
 - **Foundations:** kolory, typografia, odstępy, zaokrąglenia, cienie, język i formaty, tokeny, mapowanie na motyw MUI.
 - **Components:** Alert, Button, Checkbox, Chip, Dialog, Select, Switch, TextField.
-- **ERP Patterns:** wzorce złożone: tabela z filtrami, nagłówek widoku.
-- **Mobile:** zapowiedź osobnej biblioteki na tych samych tokenach.
+- **ERP Patterns:** wzorce złożone z komponentów: DataTable, FilterBar, PageHeader i widok Order list, który je łączy.
 - **Changelog:** historia zmian. Znacznik `new` lub `updated` w menu oznacza zmianę z ostatnich 30 dni.
+
+## Czego jeszcze nie ma
+
+- **Icons:** strona z ikonami do kopiowania. Komponenty używają ikon z `@mui/icons-material`.
+- **Figma:** zmienne i komponenty oraz linki do nich.
+- **Mobile:** osobna biblioteka (React Native) na tych samych tokenach. Obecne komponenty są responsywne, ale przeznaczone do przeglądarki.
 
 ## Toolbar
 

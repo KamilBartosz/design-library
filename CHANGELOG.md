@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: [SemVer](https://semver.org/lang/pl/).
 
+## [0.4.0] - 2026-12-16
+
+### Dodane
+- Wzorce ERP: **DataTable** (tabela na MUI Data Grid Community: sortowanie, strony, zaznaczanie, stany ładowania, braku danych, braku wyników i błędu), **FilterBar** (wyszukiwarka, filtry, usuwalne chipy) i **PageHeader** (okruszki, tytuł, status, akcje).
+- Widok pokazowy **ERP Patterns / Order list**: wszystkie trzy wzorce razem, z działającym filtrowaniem i akcją zbiorczą.
+- Style i domyślne ustawienia Data Grid w motywie. Wysokość wiersza z gęstości: 36 px compact, 52 px comfortable.
+- Teksty Data Grid po polsku i angielsku, z uzupełnieniem brakujących w tłumaczeniu MUI.
+
 ## [0.3.0] - 2026-12-16
 
 ### Dodane
